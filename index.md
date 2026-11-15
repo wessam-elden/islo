@@ -4,9 +4,9 @@ title: Islo privacy policy
 
 # Islo privacy policy
 
-*Last updated: 2 November 2026*
+*Last updated: 16 November 2026*
 
-Islo is a Dynamic Island for Windows. It runs on your PC, has no account, and
+Islo is a live island at the top of your Windows screen. It runs on your PC, has no account, and
 has no servers of its own. It collects nothing about you and sends nothing to
 its developer: no analytics, no tracking, no ads.
 
@@ -24,9 +24,9 @@ Everything Islo shows comes from your own PC and stays there:
   screenshot you drag, see below) or sent anywhere, and it's gone when Islo
   closes. What password managers copy (they mark it so) is skipped: it never
   shows and isn't kept.
-- **Notes, the shelf and your settings** are saved in `%LOCALAPPDATA%\Islo`
-  on your PC, with your approximate place for the weather (so it isn't looked
-  up again each time).
+- **Notes, the shelf, your settings and your focus sessions** (when each one
+  was and how long) are saved in `%LOCALAPPDATA%\Islo` on your PC, with your
+  approximate place for the weather (so it isn't looked up again each time).
 - **Music**: what's playing comes from Windows' media controls. Lyrics found
   for a song are saved in `%LOCALAPPDATA%\Islo\lyrics` (with the song's title
   and artist), so a song heard before shows them at once; at most 10 MB, the
@@ -34,11 +34,17 @@ Everything Islo shows comes from your own PC and stays there:
 - **Camera, microphone, battery, devices and downloads**: Islo only notices
   that they changed (for example, "the microphone is in use", or a download's
   file name and progress). It never records sound or video.
+- **Your PC's state and your dev servers**: for the System page Islo reads
+  how busy the processor, memory, disk and network are, and the names of the
+  apps using them most. For the Dev servers page it sees which programs on
+  this PC are waiting for connections (a development server) and the project
+  folder each was started from. Shown on the island only, never saved or sent.
 - **Screenshots**: when you take one, Islo opens that new picture to show it
   small on the island, ready to drag. A screenshot that is only on the
   clipboard (no file) gets a file in `%LOCALAPPDATA%\Islo\Screenshots` when
   you drag it or put it on the shelf; the newest 20 are kept. Islo doesn't
-  open your other files, and never uploads or sends any file.
+  open your other files and never uploads any file; a file goes to your phone
+  only when you send it there (see "Your phone").
 - **The keyboard**: Islo is never told which keys you press. For its Caps
   Lock and keyboard-language cards it asks Windows a few times a second
   whether Caps Lock or Num Lock is on and which language the window in front
@@ -48,11 +54,48 @@ Everything Islo shows comes from your own PC and stays there:
   front and its window title (a browser's shows the page's title). It's
   compared with your list there and then, never saved or sent.
 - **A log** (`islo.log`) in the same folder helps fix problems. It never
-  contains notification text, what you copied, or your notes.
+  contains notification text, what you copied, or your notes. It does contain
+  names: the apps that sent notifications, your city, files sent to or from
+  your phone, USB drives, headphones and dev projects. It stays on your PC
+  unless you send it yourself.
 - **If Islo crashes**, it saves `islo-crash.dmp` in the same folder, to find
   out why. It can hold bits of what Islo had in memory at that moment. It
   stays on your PC and is never sent anywhere; it reaches the developer only
   if you send it yourself.
+
+## Your phone (on your home Wi-Fi only)
+
+If you use the shelf's "Send to phone", "Share once", or link a phone on the
+Phone page, Islo runs a small web server on your PC so your phone's browser can
+open a page Islo serves. Nothing goes over the internet, and nothing is
+installed on the phone.
+
+- **Where**: only on networks Windows calls private (or a work domain), never
+  public ones (cafés, airports), and only on that network's own address.
+- **When**: only while a code is on screen, a one-time link is open (it closes
+  10 minutes after the last activity), or a phone is linked. You can turn it
+  off in Settings → Pages → Phone. Unlinking a phone stops its key at once;
+  Islo still answers that phone with "unlinked" for 7 days, then stops
+  listening if no other phone is linked.
+- **What's stored on your PC** (in `%LOCALAPPDATA%\Islo`): the linked phone's
+  name, its key (protected with Windows' encryption for your user account),
+  when it was last seen, the list of what's waiting for it (file names and
+  where they are; text and links in plain text; kept 7 days), and the last 20
+  things sent and received (names and sizes). Files from the phone are saved
+  in `Downloads\Islo` and put on the shelf.
+- **Text from the phone** shows on the island. It reaches your clipboard only
+  if you click Copy.
+- **How it travels**: plain http, as devices on a home network do (there's no
+  certificate for a home address). Files, text and short-lived session codes
+  travel unencrypted on your Wi-Fi, so someone who can watch your Wi-Fi's
+  traffic could see them. The phone's key itself is never sent: the phone
+  proves it has it instead, and the key changes every time the phone opens
+  Islo. A device that pretends to be your PC on your Wi-Fi could take the
+  current key; the next time your phone opens Islo, Islo notices and tells you
+  on the island. Use it on a Wi-Fi you trust.
+- **Windows' firewall**: the version downloaded from the website asks you the
+  first time; the Microsoft Store version comes with a rule that lets Islo
+  receive on private networks only.
 
 ## What goes over the internet
 
@@ -62,7 +105,7 @@ sent only what it needs:
 | Service | What for | What it receives |
 |---|---|---|
 | [ipwho.is](https://ipwho.is), or [ipapi.co](https://ipapi.co) if it doesn't answer | Your approximate city, for weather and prayer times | Your internet address (every website sees it). Not used when you type a city in Settings. |
-| [Open-Meteo](https://open-meteo.com) | Weather, and finding a city you type | Approximate coordinates of your city, or the city name you typed |
+| [Open-Meteo](https://open-meteo.com) | Weather, and finding a city you type | Approximate coordinates of your city, or a city's name: the one you typed, and the one found, to get its Arabic name |
 | [LRCLIB](https://lrclib.net) | Synced lyrics for the song playing | The song's title, artist and length. You can turn lyrics off in Settings → Music. |
 | Microsoft (`msftconnecttest.com`) | Opened only if you click "Sign in" on a card that says the network needs a sign-in page (e.g. hotel Wi-Fi) | What any browser sends when opening a page |
 | Google or Microsoft, only if you add your calendar | Your calendar's events, for the island | Only the request for your calendar's own address |
@@ -76,7 +119,21 @@ address and nowhere else. Today's and tomorrow's events are kept in
 calendar is sent anywhere.
 
 Prayer times are worked out on your PC. Islo doesn't send your notifications,
-your clipboard, your notes, or anything else.
+your clipboard, your notes, or anything else over the internet. Files and text
+go to your phone, over your own Wi-Fi, only when you send them.
+
+## Feedback
+
+"Send feedback" (Settings → General) opens your own mail app with an email to the
+developer, with Islo's version and your Windows version already written. You see
+all of it, and nothing goes unless you press Send.
+
+## The Microsoft Store
+
+If you install Islo from the Microsoft Store, Microsoft delivers it and its
+updates under Microsoft's own privacy statement. Microsoft shows the developer
+totals only, such as how many installs and how often a version crashed, never
+who you are.
 
 ## Children
 
@@ -96,45 +153,65 @@ Questions: wessamelden7@gmail.com
 
 # سياسة الخصوصية لـ Islo
 
-*آخر تحديث: 2 نوفمبر 2026*
+*آخر تحديث: 16 نوفمبر 2026*
 
-Islo جزيرة ديناميكية لويندوز. بيشتغل على جهازك، ومن غير حساب، ومالوش سيرفرات.
-مش بيجمع أي بيانات عنك ومش بيبعت حاجة لمطوّره: لا إحصائيات ولا تتبع ولا إعلانات.
+Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جهازك، بلا حساب، وليست له خوادم.
+لا يجمع أي بيانات عنك ولا يرسل شيئًا إلى مطوّره: لا إحصاءات ولا تتبّع ولا إعلانات.
 
-## اللي بيفضل على جهازك
+## ما يبقى على جهازك
 
-- **الإشعارات** بتتقري من قايمة إشعارات ويندوز عشان تظهر على الجزيرة. مش بتتحفظ ومش بتتبعت لأي مكان. في نسخة Microsoft Store، الويندوز بيستأذنك الأول، وIslo مبيقراهاش غير وانت سامح بده، وتقدر تقفله من إعدادات الويندوز (الخصوصية، الإشعارات).
-- **اللي بتنسخه** بيظهر على الجزيرة ويفضل في الذاكرة لصفحة الحافظة. مش بيتحفظ على الجهاز (إلا لقطة شاشة منسوخة بتسحبها، تحت) ومش بيتبعت، وبيروح لما Islo يتقفل. واللي برامج الباسوردات بتنسخه (بتعلّم عليه) Islo بيتجاهله: مش بيظهر ومش بيتحفظ.
-- **الملاحظات والرف والإعدادات** متخزنين في `%LOCALAPPDATA%\Islo` على جهازك، ومعاهم مكانك التقريبي للطقس (عشان ميتدورش عليه كل مرة).
-- **الموسيقى**: اللي شغال بيتعرف من أزرار الميديا في ويندوز. كلمات الأغاني اللي بتتلاقي بتتحفظ في `%LOCALAPPDATA%\Islo\lyrics` (مع اسم الأغنية والفنان)، عشان الأغنية اللي سمعتها قبل كده تظهر كلماتها على طول. أقصى حاجة 10 ميجا، والأغاني اللي بقالك أكتر وقت مسمعتهاش بتتمسح الأول.
-- **الكاميرا والميكروفون والبطارية والأجهزة والتحميلات**: Islo بيلاحظ إنها اتغيرت بس (زي «الميكروفون شغال»، أو اسم الملف اللي بيتحمّل ووصل لفين). مش بيسجّل صوت أو صورة.
-- **لقطات الشاشة**: لما تاخد لقطة، Islo بيفتح الصورة الجديدة دي بس عشان يعرضها صغيرة على الجزيرة وتقدر تسحبها. ولو اللقطة متنسخة بس من غير ملف، Islo بيعملها ملف في `%LOCALAPPDATA%\Islo\Screenshots` لما تسحبها أو تحطها على الرف، وبيحتفظ بآخر 20 بس. مش بيفتح ملفاتك التانية، ومش بيرفع أو يبعت أي ملف.
-- **الكيبورد**: Islo مبيتبلّغش أبداً بالزراير اللي بتدوسها. عشان كروت Caps Lock ولغة الكيبورد، بيسأل الويندوز كام مرة في الثانية: Caps Lock أو Num Lock شغالين؟ والنافذة اللي قدامك بتكتب بأنهي لغة؟ مش بيقدر يشوف أو يسجّل اللي بتكتبه.
-- **النافذة اللي قدامك، وقت جلسة التركيز بس**: عشان يحذّرك من البرامج والمواقع المشتتة اللي اخترتها، Islo بيشوف اسم البرنامج اللي قدامك وعنوان نافذته (المتصفح بيكتب فيه عنوان الصفحة). بيتقارن بقايمتك في نفس اللحظة، ومش بيتحفظ ولا بيتبعت.
-- **سجل** (`islo.log`) في نفس الفولدر بيساعد في حل المشاكل. مفيهوش أبداً نص الإشعارات ولا اللي نسخته ولا ملاحظاتك.
-- **لو Islo وقع**، بيحفظ `islo-crash.dmp` في نفس الفولدر عشان نعرف السبب. ممكن يكون فيه حتت من اللي كان في ذاكرة Islo ساعتها. بيفضل على جهازك ومش بيتبعت لأي مكان، ومبيوصلش للمطوّر غير لو انت بعته بنفسك.
+- **الإشعارات** تُقرأ من قائمة إشعارات Windows لتظهر على الجزيرة. لا تُحفظ ولا تُرسل إلى أي مكان. في نسخة Microsoft Store يستأذنك Windows أولًا، ولا يقرؤها Islo إلا ما دمت سامحًا بذلك، ويمكنك إيقافه من إعدادات Windows (الخصوصية، الإشعارات).
+- **ما تنسخه** يظهر على الجزيرة ويبقى في الذاكرة لصفحة الحافظة. لا يُحفظ على الجهاز (إلا لقطة شاشة منسوخة تسحبها، انظر أدناه) ولا يُرسل، ويزول عند إغلاق Islo. وما تنسخه تطبيقات كلمات المرور (وتضع عليه علامة) يتجاهله Islo: لا يظهر ولا يُحفظ.
+- **الملاحظات والرف والإعدادات وجلسات التركيز** (وقت كل جلسة ومدتها) مخزّنة في `%LOCALAPPDATA%\Islo` على جهازك، ومعها موقعك التقريبي للطقس (حتى لا يُبحث عنه في كل مرة).
+- **الموسيقى**: ما يُشغَّل يُعرف من عناصر التحكم بالوسائط في Windows. كلمات الأغاني التي يُعثر عليها تُحفظ في `%LOCALAPPDATA%\Islo\lyrics` (مع اسم الأغنية والفنان)، لتظهر كلمات الأغنية التي سمعتها من قبل فورًا. الحد الأقصى 10 ميغابايت، وتُحذف أولًا الأغاني التي مضى أطول وقت على سماعها.
+- **الكاميرا والميكروفون والبطارية والأجهزة والتنزيلات**: يلاحظ Islo تغيّرها فقط (مثل «الميكروفون يعمل»، أو اسم الملف الجاري تنزيله ومقدار ما اكتمل منه). لا يسجّل صوتًا ولا صورة.
+- **حالة جهازك وخوادم التطوير**: لصفحة النظام يقرأ Islo مقدار انشغال المعالج والذاكرة والقرص والشبكة، وأسماء التطبيقات الأكثر استخدامًا لها. ولصفحة خوادم التطوير يرى التطبيقات التي تنتظر اتصالًا على هذا الجهاز (خادم تطوير) والمجلد الذي شُغّل منه كل منها. تُعرض على الجزيرة فقط، ولا تُحفظ ولا تُرسل.
+- **لقطات الشاشة**: عندما تلتقط لقطة، يفتح Islo هذه الصورة الجديدة وحدها ليعرضها مصغّرة على الجزيرة فتستطيع سحبها. وإن كانت اللقطة منسوخة فقط دون ملف، ينشئ لها Islo ملفًا في `%LOCALAPPDATA%\Islo\Screenshots` عند سحبها أو وضعها على الرف، ويحتفظ بآخر 20 فقط. لا يفتح ملفاتك الأخرى ولا يرفع أي ملف، ولا يذهب ملف إلى هاتفك إلا حين ترسله أنت (انظر «هاتفك»).
+- **لوحة المفاتيح**: لا يُبلَّغ Islo أبدًا بالمفاتيح التي تضغطها. من أجل بطاقتي Caps Lock ولغة لوحة المفاتيح، يسأل Windows بضع مرات في الثانية: هل Caps Lock أو Num Lock مفعّل؟ وبأي لغة تكتب النافذة التي أمامك؟ لا يستطيع أن يرى ما تكتبه ولا أن يسجّله.
+- **النافذة التي أمامك، أثناء جلسة التركيز فقط**: ليحذّرك من التطبيقات والمواقع المشتتة التي اخترتها، يرى Islo اسم التطبيق الذي أمامك وعنوان نافذته (المتصفح يكتب فيه عنوان الصفحة). يُقارن بقائمتك في اللحظة نفسها، ولا يُحفظ ولا يُرسل.
+- **سجل** (`islo.log`) في المجلد نفسه يساعد في حل المشكلات. لا يحتوي أبدًا على نص الإشعارات ولا ما نسخته ولا ملاحظاتك. لكنه يحتوي على أسماء: التطبيقات التي أرسلت إشعارات، ومدينتك، والملفات المرسلة إلى هاتفك أو منه، وذواكر USB وسماعات الرأس ومشاريع التطوير. يبقى على جهازك ما لم ترسله أنت.
+- **إذا تعطّل Islo**، يحفظ `islo-crash.dmp` في المجلد نفسه لنعرف السبب. قد يحتوي على أجزاء مما كان في ذاكرة Islo حينها. يبقى على جهازك ولا يُرسل إلى أي مكان، ولا يصل إلى المطوّر إلا إذا أرسلته أنت بنفسك.
 
-## اللي بيروح على الإنترنت
+## هاتفك (على شبكة Wi-Fi المنزلية فقط)
 
-| الخدمة | ليه | بتستقبل إيه |
+إذا استخدمت «إرسال إلى الهاتف» من الرف، أو «مشاركة لمرة واحدة»، أو ربطت هاتفًا من صفحة الهاتف، يشغّل Islo خادمًا صغيرًا على جهازك ليفتح متصفح الهاتف صفحة يعرضها Islo. لا شيء يذهب إلى الإنترنت، ولا شيء يُثبَّت على الهاتف.
+
+- **أين**: على الشبكات التي يعتبرها Windows خاصة (أو شبكة عمل) فقط، ولا يعمل أبدًا على الشبكات العامة (المقاهي والمطارات)، وعلى عنوان تلك الشبكة فقط.
+- **متى**: فقط ما دام رمز ظاهرًا على الشاشة، أو رابط لمرة واحدة مفتوحًا (يُغلق بعد 10 دقائق من آخر نشاط)، أو هاتف مربوطًا. يمكنك إيقافه من الإعدادات ← الصفحات ← الهاتف. عند إلغاء ربط هاتف، يتوقف مفتاحه عن العمل فورًا، ويظل Islo يردّ على ذلك الهاتف بـ«أُلغي الربط» لمدة 7 أيام، ثم يتوقف عن الانتظار إن لم يكن هاتف آخر مربوطًا.
+- **ما يُحفظ على جهازك** (في `%LOCALAPPDATA%\Islo`): اسم الهاتف المربوط، ومفتاحه (مشفّر بتشفير Windows لحسابك)، وآخر مرة ظهر فيها، وقائمة ما ينتظره (أسماء الملفات وأماكنها، والنصوص والروابط كما هي دون تشفير، لمدة 7 أيام)، وآخر 20 عنصرًا أُرسلت واستُلمت (الأسماء والأحجام). الملفات القادمة من الهاتف تُحفظ في `Downloads\Islo` وتوضع على الرف.
+- **النص القادم من الهاتف** يظهر على الجزيرة، ولا يدخل الحافظة إلا إذا نقرت «نسخ».
+- **كيف يُنقل**: عبر http العادي، كأجهزة المنزل (لا توجد شهادة لعنوان داخل المنزل). الملفات والنصوص ورموز الجلسة القصيرة تنتقل على شبكة Wi-Fi دون تشفير، فمن يستطيع مراقبة شبكتك قد يراها. مفتاح الهاتف نفسه لا يُرسل أبدًا: يُثبت الهاتف أنه يملكه بدلًا من إرساله، ويتغير المفتاح في كل مرة يفتح فيها الهاتف Islo. جهاز ينتحل صفة جهازك على الشبكة قد يحصل على المفتاح الحالي، وحين يفتح هاتفك Islo بعد ذلك يلاحظ Islo الأمر ويخبرك على الجزيرة. استخدمه على شبكة Wi-Fi تثق بها.
+- **جدار حماية Windows**: النسخة التي تُنزَّل من الموقع تسألك في أول مرة، ونسخة Microsoft Store تأتي بقاعدة تسمح لـ Islo بالاستقبال على الشبكات الخاصة فقط.
+
+## ما يذهب إلى الإنترنت
+
+| الخدمة | السبب | ما تستلمه |
 |---|---|---|
-| ipwho.is، أو ipapi.co لو مردّتش | مدينتك التقريبية للطقس ومواقيت الصلاة | عنوان الإنترنت بتاعك (أي موقع بيشوفه). مش بتُستخدم لو كتبت مدينتك في الإعدادات. |
-| Open-Meteo | الطقس، ولقي المدينة اللي كتبتها | إحداثيات تقريبية لمدينتك، أو اسم المدينة اللي كتبته |
-| LRCLIB | كلمات الأغنية اللي شغالة | اسم الأغنية والفنان والمدة. تقدر تقفل الكلمات من الإعدادات ← الموسيقى. |
-| مايكروسوفت (`msftconnecttest.com`) | بيتفتح بس لو دست «تسجيل الدخول» على كارت بيقول إن الشبكة محتاجة صفحة دخول (زي واي فاي الفنادق) | اللي أي متصفح بيبعته وهو بيفتح صفحة |
-| Google أو مايكروسوفت، لو ضفت التقويم بتاعك بس | مواعيد التقويم بتاعك عشان تظهر على الجزيرة | طلب عنوان التقويم بتاعك وبس |
+| ipwho.is، أو ipapi.co إن لم تُجب | مدينتك التقريبية للطقس ومواقيت الصلاة | عنوان اتصالك بالإنترنت (يراه أي موقع). لا تُستخدم إذا كتبت مدينتك في الإعدادات. |
+| Open-Meteo | الطقس، والعثور على المدينة التي كتبتها | إحداثيات تقريبية لمدينتك، أو اسم مدينة: التي كتبتها، والتي عُثر عليها لمعرفة اسمها العربي |
+| LRCLIB | كلمات الأغنية التي تُشغَّل | اسم الأغنية والفنان والمدة. يمكنك إيقاف الكلمات من الإعدادات ← الموسيقى. |
+| Microsoft (`msftconnecttest.com`) | تُفتح فقط إذا نقرت «تسجيل الدخول» على بطاقة تقول إن الشبكة تحتاج صفحة دخول (مثل Wi-Fi الفنادق) | ما يرسله أي متصفح عند فتح صفحة |
+| Google أو Microsoft، فقط إذا أضفت تقويمك | مواعيد تقويمك لتظهر على الجزيرة | طلب عنوان تقويمك لا غير |
 
-**التقويم بتاعك** (لو ضفته من الإعدادات ← التقويم بس): Islo بيقراه من العنوان السري للتقويم بصيغة iCal اللي بتنسخه من Google Calendar أو Outlook. العنوان بيتحفظ في `settings.ini` على جهازك بس، ومش بيتكتب في السجل أبداً. كل 15 دقيقة Islo بيجيب التقويم من Google أو مايكروسوفت على طول بـ https، من العنوان ده ومن مكان غيره لأ. مواعيد النهارده وبكره بتتحفظ في `calendar-events.tsv` في نفس الفولدر عشان الجزيرة تعرضها، ولا حاجة من التقويم بتتبعت لأي مكان.
+**تقويمك** (فقط إذا أضفته من الإعدادات ← التقويم): يقرؤه Islo من العنوان السري للتقويم بصيغة iCal الذي تنسخه من Google Calendar أو Outlook. يُحفظ العنوان في `settings.ini` على جهازك فقط، ولا يُكتب في السجل أبدًا. كل 15 دقيقة يجلب Islo التقويم من Google أو Microsoft مباشرة عبر https، من هذا العنوان ولا من أي مكان آخر. مواعيد اليوم والغد تُحفظ في `calendar-events.tsv` في المجلد نفسه لتعرضها الجزيرة، ولا يُرسل شيء من التقويم إلى أي مكان.
 
-مواقيت الصلاة بتتحسب على جهازك. Islo مش بيبعت إشعاراتك ولا الحافظة ولا ملاحظاتك ولا أي حاجة تانية.
+مواقيت الصلاة تُحسب على جهازك. لا يرسل Islo إشعاراتك ولا الحافظة ولا ملاحظاتك ولا أي شيء آخر إلى الإنترنت. الملفات والنصوص تذهب إلى هاتفك، على شبكتك، فقط حين ترسلها أنت.
+
+## إرسال رأيك
+
+«إرسال رأيك» (الإعدادات ← عام) يفتح تطبيق البريد لديك برسالة إلى المطوّر، مكتوب فيها رقم نسخة Islo ونسخة Windows. ترى الرسالة كاملة، ولا يُرسل شيء حتى تنقر على «إرسال».
+
+## Microsoft Store
+
+إذا ثبّتّ Islo من Microsoft Store، فإن Microsoft هي التي تسلّمه وتحدّثه وفق بيان الخصوصية الخاص بها. وتعرض على المطوّر أعدادًا إجمالية فقط، مثل عدد مرات التثبيت وعدد أعطال كل نسخة، ولا تعرّفه بك أبدًا.
 
 ## الأطفال
 
-Islo مش بيجمع أي بيانات شخصية من أي حد، ومن ضمنهم الأطفال.
+لا يجمع Islo أي بيانات شخصية من أي شخص، ومن ذلك الأطفال.
 
 ## التغييرات
 
-لو السياسة دي اتغيرت، النسخة الجديدة هتتنشر هنا بتاريخ جديد.
+إذا تغيّرت هذه السياسة، ستُنشر النسخة الجديدة هنا بتاريخ جديد.
 
 ## التواصل
 
