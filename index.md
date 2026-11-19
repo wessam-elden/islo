@@ -4,7 +4,7 @@ title: Islo privacy policy
 
 # Islo privacy policy
 
-*Last updated: 16 November 2026*
+*Last updated: 18 November 2026*
 
 Islo is a live island at the top of your Windows screen. It runs on your PC, has no account, and
 has no servers of its own. It collects nothing about you and sends nothing to
@@ -105,7 +105,7 @@ sent only what it needs:
 | Service | What for | What it receives |
 |---|---|---|
 | [ipwho.is](https://ipwho.is), or [ipapi.co](https://ipapi.co) if it doesn't answer | Your approximate city, for weather and prayer times | Your internet address (every website sees it). Not used when you type a city in Settings. |
-| [Open-Meteo](https://open-meteo.com) | Weather, and finding a city you type | Approximate coordinates of your city, or a city's name: the one you typed, and the one found, to get its Arabic name |
+| [MET Norway](https://api.met.no) (the Norwegian Meteorological Institute) | Weather | Approximate coordinates of your city (to about a kilometre). A city you type is found in a list inside Islo, on your PC: its name is not sent anywhere |
 | [LRCLIB](https://lrclib.net) | Synced lyrics for the song playing | The song's title, artist and length. You can turn lyrics off in Settings → Music. |
 | Microsoft (`msftconnecttest.com`) | Opened only if you click "Sign in" on a card that says the network needs a sign-in page (e.g. hotel Wi-Fi) | What any browser sends when opening a page |
 | Google or Microsoft, only if you add your calendar | Your calendar's events, for the island | Only the request for your calendar's own address |
@@ -153,7 +153,7 @@ Questions: wessamelden7@gmail.com
 
 # سياسة الخصوصية لـ Islo
 
-*آخر تحديث: 16 نوفمبر 2026*
+*آخر تحديث: 18 نوفمبر 2026*
 
 Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جهازك، بلا حساب، وليست له خوادم.
 لا يجمع أي بيانات عنك ولا يرسل شيئًا إلى مطوّره: لا إحصاءات ولا تتبّع ولا إعلانات.
@@ -188,7 +188,7 @@ Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جها
 | الخدمة | السبب | ما تستلمه |
 |---|---|---|
 | ipwho.is، أو ipapi.co إن لم تُجب | مدينتك التقريبية للطقس ومواقيت الصلاة | عنوان اتصالك بالإنترنت (يراه أي موقع). لا تُستخدم إذا كتبت مدينتك في الإعدادات. |
-| Open-Meteo | الطقس، والعثور على المدينة التي كتبتها | إحداثيات تقريبية لمدينتك، أو اسم مدينة: التي كتبتها، والتي عُثر عليها لمعرفة اسمها العربي |
+| هيئة الأرصاد الجوية النرويجية (MET Norway) | الطقس | إحداثيات تقريبية لمدينتك (في حدود كيلومتر). المدينة التي تكتبها يُعثر عليها في قائمة داخل Islo على جهازك: لا يُرسل اسمها إلى أي مكان |
 | LRCLIB | كلمات الأغنية التي تُشغَّل | اسم الأغنية والفنان والمدة. يمكنك إيقاف الكلمات من الإعدادات ← الموسيقى. |
 | Microsoft (`msftconnecttest.com`) | تُفتح فقط إذا نقرت «تسجيل الدخول» على بطاقة تقول إن الشبكة تحتاج صفحة دخول (مثل Wi-Fi الفنادق) | ما يرسله أي متصفح عند فتح صفحة |
 | Google أو Microsoft، فقط إذا أضفت تقويمك | مواعيد تقويمك لتظهر على الجزيرة | طلب عنوان تقويمك لا غير |
