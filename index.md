@@ -145,7 +145,7 @@ If this policy changes, the new version will be published here with a new date.
 
 ## Contact
 
-Questions: wessamelden7@gmail.com
+Questions: islo.support@gmail.com
 
 ---
 
@@ -215,6 +215,6 @@ Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جها
 
 ## التواصل
 
-wessamelden7@gmail.com
+islo.support@gmail.com
 
 </div>
