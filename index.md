@@ -4,7 +4,7 @@ title: Islo privacy policy
 
 # Islo privacy policy
 
-*Last updated: 18 November 2026*
+*Last updated: 21 November 2026*
 
 Islo is a live island at the top of your Windows screen. It runs on your PC, has no account, and
 has no servers of its own. It collects nothing about you and sends nothing to
@@ -94,8 +94,8 @@ installed on the phone.
   current key; the next time your phone opens Islo, Islo notices and tells you
   on the island. Use it on a Wi-Fi you trust.
 - **Windows' firewall**: the version downloaded from the website asks you the
-  first time; the Microsoft Store version comes with a rule that lets Islo
-  receive on private networks only.
+  first time. The Microsoft Store version doesn't have the phone yet; when it
+  comes, it will come with a rule that lets Islo receive on private networks only.
 
 ## What goes over the internet
 
@@ -105,8 +105,8 @@ sent only what it needs:
 | Service | What for | What it receives |
 |---|---|---|
 | [ipwho.is](https://ipwho.is), or [ipapi.co](https://ipapi.co) if it doesn't answer | Your approximate city, for weather and prayer times | Your internet address (every website sees it). Not used when you type a city in Settings. |
-| [MET Norway](https://api.met.no) (the Norwegian Meteorological Institute) | Weather | Approximate coordinates of your city (to about a kilometre). A city you type is found in a list inside Islo, on your PC: its name is not sent anywhere |
-| [LRCLIB](https://lrclib.net) | Synced lyrics for the song playing | The song's title, artist and length. You can turn lyrics off in Settings → Music. |
+| [MET Norway](https://api.met.no) (the Norwegian Meteorological Institute) | Weather | Approximate coordinates of your city (to about a kilometre), and your internet address (every website sees it). A city you type is found in a list inside Islo, on your PC: its name is not sent anywhere |
+| [LRCLIB](https://lrclib.net) | Synced lyrics for the song playing | The song's title, artist and length, and your internet address (every website sees it). You can turn lyrics off in Settings → Music. |
 | Microsoft (`msftconnecttest.com`) | Opened only if you click "Sign in" on a card that says the network needs a sign-in page (e.g. hotel Wi-Fi) | What any browser sends when opening a page |
 | Google or Microsoft, only if you add your calendar | Your calendar's events, for the island | Only the request for your calendar's own address |
 
@@ -153,7 +153,7 @@ Questions: islo.support@gmail.com
 
 # سياسة الخصوصية لـ Islo
 
-*آخر تحديث: 18 نوفمبر 2026*
+*آخر تحديث: 21 نوفمبر 2026*
 
 Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جهازك، بلا حساب، وليست له خوادم.
 لا يجمع أي بيانات عنك ولا يرسل شيئًا إلى مطوّره: لا إحصاءات ولا تتبّع ولا إعلانات.
@@ -181,15 +181,15 @@ Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جها
 - **ما يُحفظ على جهازك** (في `%LOCALAPPDATA%\Islo`): اسم الهاتف المربوط، ومفتاحه (مشفّر بتشفير Windows لحسابك)، وآخر مرة ظهر فيها، وقائمة ما ينتظره (أسماء الملفات وأماكنها، والنصوص والروابط كما هي دون تشفير، لمدة 7 أيام)، وآخر 20 عنصرًا أُرسلت واستُلمت (الأسماء والأحجام). الملفات القادمة من الهاتف تُحفظ في `Downloads\Islo` وتوضع على الرف.
 - **النص القادم من الهاتف** يظهر على الجزيرة، ولا يدخل الحافظة إلا إذا نقرت «نسخ».
 - **كيف يُنقل**: عبر http العادي، كأجهزة المنزل (لا توجد شهادة لعنوان داخل المنزل). الملفات والنصوص ورموز الجلسة القصيرة تنتقل على شبكة Wi-Fi دون تشفير، فمن يستطيع مراقبة شبكتك قد يراها. مفتاح الهاتف نفسه لا يُرسل أبدًا: يُثبت الهاتف أنه يملكه بدلًا من إرساله، ويتغير المفتاح في كل مرة يفتح فيها الهاتف Islo. جهاز ينتحل صفة جهازك على الشبكة قد يحصل على المفتاح الحالي، وحين يفتح هاتفك Islo بعد ذلك يلاحظ Islo الأمر ويخبرك على الجزيرة. استخدمه على شبكة Wi-Fi تثق بها.
-- **جدار حماية Windows**: النسخة التي تُنزَّل من الموقع تسألك في أول مرة، ونسخة Microsoft Store تأتي بقاعدة تسمح لـ Islo بالاستقبال على الشبكات الخاصة فقط.
+- **جدار حماية Windows**: النسخة التي تُنزَّل من الموقع تسألك في أول مرة، ونسخة Microsoft Store لا تتضمن الهاتف بعد؛ وحين يُضاف ستأتي بقاعدة تسمح لـ Islo بالاستقبال على الشبكات الخاصة فقط.
 
 ## ما يذهب إلى الإنترنت
 
 | الخدمة | السبب | ما تستلمه |
 |---|---|---|
 | ipwho.is، أو ipapi.co إن لم تُجب | مدينتك التقريبية للطقس ومواقيت الصلاة | عنوان اتصالك بالإنترنت (يراه أي موقع). لا تُستخدم إذا كتبت مدينتك في الإعدادات. |
-| هيئة الأرصاد الجوية النرويجية (MET Norway) | الطقس | إحداثيات تقريبية لمدينتك (في حدود كيلومتر). المدينة التي تكتبها يُعثر عليها في قائمة داخل Islo على جهازك: لا يُرسل اسمها إلى أي مكان |
-| LRCLIB | كلمات الأغنية التي تُشغَّل | اسم الأغنية والفنان والمدة. يمكنك إيقاف الكلمات من الإعدادات ← الموسيقى. |
+| هيئة الأرصاد الجوية النرويجية (MET Norway) | الطقس | إحداثيات تقريبية لمدينتك (في حدود كيلومتر)، وعنوان اتصالك بالإنترنت (يراه أي موقع). المدينة التي تكتبها يُعثر عليها في قائمة داخل Islo على جهازك: لا يُرسل اسمها إلى أي مكان |
+| LRCLIB | كلمات الأغنية التي تُشغَّل | اسم الأغنية والفنان والمدة، وعنوان اتصالك بالإنترنت (يراه أي موقع). يمكنك إيقاف الكلمات من الإعدادات ← الموسيقى. |
 | Microsoft (`msftconnecttest.com`) | تُفتح فقط إذا نقرت «تسجيل الدخول» على بطاقة تقول إن الشبكة تحتاج صفحة دخول (مثل Wi-Fi الفنادق) | ما يرسله أي متصفح عند فتح صفحة |
 | Google أو Microsoft، فقط إذا أضفت تقويمك | مواعيد تقويمك لتظهر على الجزيرة | طلب عنوان تقويمك لا غير |
 
