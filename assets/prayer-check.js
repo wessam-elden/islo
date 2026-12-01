@@ -40,7 +40,9 @@
   function pick() {
     const r = rows.find((x) => x[0] === select.value) || rows[0];
     out[0].textContent = r[2];
-    out[1].textContent = r[3];
+    // "Fajr 19.5° · Isha 17.5°": each angle named, so it reads the same way round in Arabic.
+    const [fajr, isha] = r[3].split(' / ');
+    out[1].innerHTML = d('Fajr ', 'الفجر ') + '<bdi>' + fajr + '</bdi> · ' + d('Isha ', 'العشاء ') + '<bdi>' + isha + '</bdi>';
     out[2].textContent = r[4];
     out[3].textContent = r[5];
   }

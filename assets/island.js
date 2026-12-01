@@ -1,22 +1,44 @@
-// The island on the page: real pictures of the real island (tools\site_shots.ps1, taken at 200%),
-// so every page and card looks exactly as on the screen. Closed, it's live: the visitor's clock and
-// the eyes, which look toward the pointer. On the page's screen it follows the story as the page
-// scrolls, and the visitor can take it over: hover or click opens it, the wheel or the arrow keys
-// turn its pages, Esc closes it. Only transform and opacity move; nothing runs when nothing changes.
+// The island on the page's Windows screen: real pictures of the real island (tools\site_shots.ps1,
+// taken at 200%), so every page and card looks exactly as on the screen, with invisible buttons
+// over their real controls: the page row turns pages, the song plays and pauses, a note ticks off,
+// focus starts and stops, a reminder's Done and Later close it. Closed, it's live: the visitor's
+// clock and the eyes, which follow the pointer. As the page scrolls it follows the story's chapters;
+// the chapter buttons under the screen jump to one. Only transform and opacity move.
 (function () {
   const ar = document.documentElement.lang === 'ar';
-  const base = (ar ? '../' : '') + 'assets/shots/' + (ar ? 'ar-' : 'en-');
-  const said = ar
-    ? { closed: 'الجزيرة مغلقة', music: 'الموسيقى بكلماتها', prayer: 'مواقيت الصلاة', weather: 'الطقس', notes: 'الملاحظات والتذكيرات',
-        focus: 'التركيز', notification: 'إشعار', 'prayer-card': 'حان وقت الصلاة', reminder: 'تذكير',
-        headphones: 'سماعات متصلة', clipboard: 'ما نسخته مشروحًا', capslock: 'Caps Lock', volume: 'الصوت', charging: 'الشحن',
-        download: 'تنزيل انتهى', ramadan: 'رمضان: الوقت الباقي على الإفطار', suhoor: 'رمضان: نهاية السحور' }
-    : { closed: 'The island is closed', music: 'Music with its lyrics', prayer: 'Prayer times', weather: 'Weather', notes: 'Notes and reminders',
-        focus: 'Focus', notification: 'A notification', 'prayer-card': 'Time to pray', reminder: 'A reminder',
-        headphones: 'Headphones connected', clipboard: 'What you copied, explained', capslock: 'Caps Lock', volume: 'Volume', charging: 'Charging',
-        download: 'A download finished', ramadan: 'Ramadan: time to iftar', suhoor: 'Ramadan: the end of suhoor' };
-  const pages = ['music', 'prayer', 'weather', 'notes', 'focus'];  // the wheel and the arrows turn through these
-
+  const lang = ar ? 'ar' : 'en';
+  const base = (ar ? '../' : '') + 'assets/shots/' + lang + '-';
+  const T = ar
+    ? { closed: 'الجزيرة مغلقة', music: 'الموسيقى بكلماتها', 'music-paused': 'الأغنية متوقفة', prayer: 'مواقيت الصلاة', weather: 'الطقس',
+        notes: 'الملاحظات والتذكيرات', 'notes-done': 'علّمت على الملاحظة', focus: 'التركيز', 'focus-running': 'جلسة تركيز تعمل',
+        notification: 'رسالة وصلت', 'prayer-card': 'حان وقت الصلاة', reminder: 'تذكير', headphones: 'سماعات متصلة',
+        clipboard: 'ما نسخته مشروحًا', capslock: 'Caps Lock', volume: 'الصوت', charging: 'الشحن', download: 'تنزيل انتهى',
+        ramadan: 'رمضان: الوقت الباقي على الإفطار', suhoor: 'رمضان: نهاية السحور' }
+    : { closed: 'The island is closed', music: 'Music with its lyrics', 'music-paused': 'The song is paused', prayer: 'Prayer times', weather: 'Weather',
+        notes: 'Notes and reminders', 'notes-done': 'The note is ticked off', focus: 'Focus', 'focus-running': 'A focus session runs',
+        notification: 'A message came', 'prayer-card': 'Time to pray', reminder: 'A reminder', headphones: 'Headphones connected',
+        clipboard: 'What you copied, explained', capslock: 'Caps Lock', volume: 'Volume', charging: 'Charging', download: 'A download finished',
+        ramadan: 'Ramadan: time to iftar', suhoor: 'Ramadan: the end of suhoor' };
+  const L = ar
+    ? { play: 'تشغيل أو إيقاف مؤقت', tick: 'علّم على الملاحظة', start: 'ابدأ التركيز', stop: 'أوقف التركيز', done: 'تم', later: 'لاحقًا',
+        open: 'الجزيرة: اضغط لتفتح', go: 'افتح صفحة: ' }
+    : { play: 'Play or pause', tick: 'Tick off the note', start: 'Start focus', stop: 'Stop focus', done: 'Done', later: 'Later',
+        open: 'The island: click to open it', go: 'Open the page: ' };
+  // The page each state belongs to (its row of page icons), and the pages in order.
+  const pageOf = { music: 'music', 'music-paused': 'music', prayer: 'prayer', weather: 'weather', notes: 'notes', 'notes-done': 'notes', focus: 'focus', 'focus-running': 'focus' };
+  const pages = ['music', 'prayer', 'weather', 'notes', 'focus'];
+  const mirror = (x) => (ar ? 1 - x : x);  // the island mirrors in Arabic, except the player's controls
+  // Buttons over the real controls: x, y (their middle) and w, h, as fractions of the picture.
+  const spots = {
+    music: [{ x: 0.5, y: 0.838, w: 0.095, h: 0.23, go: 'music-paused', label: L.play }],
+    'music-paused': [{ x: 0.5, y: 0.838, w: 0.095, h: 0.23, go: 'music', label: L.play }],
+    notes: [{ x: mirror(0.082), y: 0.397, w: 0.06, h: 0.1, go: 'notes-done', label: L.tick }],
+    'notes-done': [{ x: mirror(0.082), y: 0.397, w: 0.06, h: 0.1, go: 'notes', label: L.tick }],
+    focus: [{ x: mirror(0.826), y: 0.47, w: 0.21, h: 0.15, go: 'focus-running', label: L.start }],
+    'focus-running': [{ x: mirror(0.89), y: 0.49, w: 0.1, h: 0.2, go: 'focus', label: L.stop }],
+    reminder: [{ x: ar ? 0.811 : 0.205, y: 0.74, w: 0.13, h: 0.26, go: 'closed', label: L.done },
+               { x: ar ? 0.703 : 0.335, y: 0.74, w: 0.12, h: 0.26, go: 'closed', label: L.later }],
+  };
 
   const dock = document.querySelector('.island-dock');
   if (!dock) return;
@@ -24,7 +46,7 @@
   const clock = () => { const d = new Date(); return d.getHours() + ':' + two(d.getMinutes()); };
 
   dock.innerHTML =
-    '<div class="island" role="group" tabindex="0" aria-label="' + (ar ? 'الجزيرة: اضغط لفتحها' : 'The island: click to open it') + '">' +
+    '<div class="island" role="group" tabindex="0" aria-label="' + L.open + '">' +
     '<div class="closed on"><div class="ears"><svg class="l" viewBox="0 0 10 10"><path d="M0 0H10V10A10 10 0 0 0 0 0Z"/></svg>' +
     '<svg class="r" viewBox="0 0 10 10"><path d="M10 0H0V10A10 10 0 0 1 10 0Z"/></svg></div>' +
     '<span class="num clk"></span><span class="sep"></span><span class="eyes"><i></i><i></i></span></div></div>' +
@@ -34,55 +56,86 @@
   const live = dock.querySelector('.sr');
   const pics = {};
   let state = 'closed';
-  Object.keys(said).forEach((k) => {
+  Object.keys(T).forEach((k) => {
     if (k === 'closed') return;
     const img = new Image();
     img.decoding = 'async';
-    img.alt = said[k];
+    img.alt = T[k];
     img.className = 'shot';
-    // Shown at half its pixels: the pictures are 200%, the island's real size is half that.
     img.addEventListener('load', () => { if (state === k) fit(); });
     img.src = base + k + '.png';
     island.appendChild(img);
     pics[k] = img;
   });
 
-  // The island's box follows what it shows, so the pointer's hover matches it.
+  // The island's box is what it shows (so the pointer's hover and the buttons match it): a little
+  // larger than life on the page's screen (the pictures are 200%), never wider than the screen.
   function fit() {
-    const room = (dock.parentElement ? dock.parentElement.clientWidth : window.innerWidth) - 16;  // the screen it sits on
+    const room = (dock.parentElement ? dock.parentElement.clientWidth : window.innerWidth) - 16;
     if (state === 'closed') {
       island.style.width = closedEl.offsetWidth + 'px';
       island.style.height = closedEl.offsetHeight + 'px';
       return;
     }
     const img = pics[state];
-    // A little larger than life on the page's screen (the pictures are 200%), never wider than it.
     const w = (img.naturalWidth || 800) / 2, h = (img.naturalHeight || 300) / 2, k = Math.min(1.25, room / w);
     island.style.width = w * k + 'px';
     island.style.height = h * k + 'px';
     img.style.width = w * k + 'px';
   }
+  // The invisible buttons for what shows now: its own controls, and its page row's icons.
+  function buttons() {
+    island.querySelectorAll('.hot').forEach((b) => b.remove());
+    const list = (spots[state] || []).slice();
+    const row = pageOf[state] && window.ISLO_PAGEROW && window.ISLO_PAGEROW[lang + '-' + pageOf[state]];
+    if (row) {
+      pages.forEach((p) => {
+        if (row[p] && p !== pageOf[state]) list.push({ x: row[p][0], y: row[p][1], w: 0.055, h: 0.12, go: p, label: L.go + T[p] });
+      });
+    }
+    list.forEach((s) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hot';
+      b.setAttribute('aria-label', s.label);
+      b.style.left = s.x * 100 + '%';
+      b.style.top = s.y * 100 + '%';
+      b.style.width = s.w * 100 + '%';
+      b.style.height = s.h * 100 + '%';
+      b.addEventListener('click', (e) => { e.stopPropagation(); openedByHover = false; show(s.go, true); });
+      island.appendChild(b);
+    });
+  }
   function show(next, announce) {
     if (next !== 'closed' && !pics[next]) return;
+    if (next === state) return;
     const old = state === 'closed' ? closedEl : pics[state];
     const neu = next === 'closed' ? closedEl : pics[next];
-    if (old !== neu) { old.classList.remove('on'); neu.classList.add('on'); }
+    // A state of the same page (the song paused, a note ticked): a quick cross-fade, no spring.
+    const same = !!pageOf[state] && pageOf[state] === pageOf[next];
+    neu.classList.toggle('same', same);
+    old.classList.toggle('same', same);
+    old.classList.remove('on');
+    neu.classList.add('on');
     state = next;
     fit();
-    if (announce) live.textContent = said[next];
-    document.querySelectorAll('[data-show]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === next)));
+    buttons();
+    if (announce) live.textContent = T[next];
+    document.querySelectorAll('.chapters button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === next)));
   }
   window.addEventListener('resize', fit);
 
-  function take() {}  // the visitor's hands and the story (below) both just show what they ask for
-
-  // The clock, each second.
-  const clocks = island.querySelectorAll('.clk');
-  const tick = () => clocks.forEach((c) => (c.textContent = clock()));
+  // The clocks (the island's and the taskbar's), each second.
+  const clocks = document.querySelectorAll('.clk');
+  const day = document.querySelector('.tray .day');
+  const tick = () => {
+    clocks.forEach((c) => (c.textContent = clock()));
+    if (day) day.textContent = new Date().toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
   tick();
   setInterval(() => { if (!document.hidden) tick(); }, 1000);
 
-  // The eyes look toward the pointer while it's closed, and blink now and then.
+  // The eyes follow the pointer while it's closed, and blink now and then.
   const eyes = closedEl.querySelectorAll('.eyes i');
   let looked = 0;
   window.addEventListener('pointermove', (e) => {
@@ -99,93 +152,86 @@
     setTimeout(() => eyes.forEach((i) => i.classList.remove('blink')), 160);
   }, 4200);
 
-  // The visitor's hands.
+  // The visitor's hands: the pointer on the closed island opens it (as on a PC), a click on it
+  // opens it too; inside, only its buttons act. A click on the screen around it, or Esc, closes it.
   let openedByHover = false;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   island.addEventListener('pointerenter', () => {
-    if (!fine) return;
-    take();
-    if (state === 'closed' || state === 'ramadan' || state === 'suhoor') { openedByHover = true; show('music', true); }
+    if (fine && state === 'closed') { openedByHover = true; show('music', true); }
   });
   island.addEventListener('pointerleave', () => { if (openedByHover) { openedByHover = false; show('closed', true); } });
   island.addEventListener('click', () => {
-    take();
-    openedByHover = false;
-    show(pages.includes(state) ? 'closed' : 'music', true);  // a card or the closed island: open; a page: close
+    openedByHover = false;  // clicked: it stays open when the pointer leaves
+    if (state === 'closed' || state === 'ramadan' || state === 'suhoor') show('music', true);
+    else if (state === 'notification' || state === 'prayer-card') show('closed', true);  // a card: a click closes it, as on a PC
   });
-  const turn = (fwd) => { const at = pages.indexOf(state); show(pages[(at < 0 ? 0 : at + (fwd ? 1 : pages.length - 1)) % pages.length], true); };
-  island.addEventListener('wheel', (e) => { take(); e.preventDefault(); openedByHover = false; turn(e.deltaY > 0); }, { passive: false });
+  const screen = dock.closest('.screen');
+  if (screen) screen.addEventListener('click', (e) => { if (!island.contains(e.target)) { openedByHover = false; show('closed', true); } });
   island.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); take(); show(state === 'closed' ? 'music' : 'closed', true); }
-    else if (e.key === 'Escape') { take(); show('closed', true); }
-    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { take(); e.preventDefault(); turn((e.key === 'ArrowRight') !== ar); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === island) { e.preventDefault(); show(state === 'closed' ? 'music' : 'closed', true); }
+    else if (e.key === 'Escape') show('closed', true);
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && pageOf[state]) {
+      e.preventDefault();
+      const at = pages.indexOf(pageOf[state]), fwd = (e.key === 'ArrowRight') !== ar;
+      show(pages[(at + (fwd ? 1 : pages.length - 1)) % pages.length], true);
+    }
   });
 
-  // Anything on the page can ask the island to show something.
-  document.querySelectorAll('[data-show]').forEach((b) =>
-    b.addEventListener('click', () => { take(); openedByHover = false; show(b.dataset.show, true); }));
-  window.isloShow = (v) => { take(); openedByHover = false; show(v, true); };
-
-  // The story: as the page scrolls past each step, the island shows what that step says.
+  // The story: the chapter under the middle of the screen, as the page scrolls (once a frame).
   const caption = document.querySelector('.story-caption');
-  const dots = document.querySelectorAll('.story-dots i');
   const steps = [...document.querySelectorAll('.story .step')];
-  // The step under the middle of the screen, on scroll (at most once a frame).
   let current = -1, queued = false;
-  function follow() {
-    queued = false;
-    const middle = window.innerHeight / 2;
-    const k = steps.findIndex((s) => { const r = s.getBoundingClientRect(); return r.top <= middle && r.bottom > middle; });
-    if (k < 0 || k === current) return;
+  function chapter(k) {
     current = k;
     openedByHover = false;
     show(steps[k].dataset.show, false);
     if (caption) caption.innerHTML = steps[k].innerHTML;
-    dots.forEach((d, i) => d.classList.toggle('on', i === k));
+  }
+  function follow() {
+    queued = false;
+    if (getComputedStyle(steps[0].parentElement).display === 'none') return;  // a phone: the chapters lead
+    const middle = window.innerHeight / 2;
+    const k = steps.findIndex((s) => { const r = s.getBoundingClientRect(); return r.top <= middle && r.bottom > middle; });
+    if (k >= 0 && k !== current) chapter(k);
   }
   if (steps.length) {
     window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(follow); } }, { passive: true });
-    follow();
-    window.isloFollow = follow;  // tests: the step for where the page is now
-    // ?step=N: show step N whatever the scroll (photographs of the story for checking it).
+    window.isloFollow = follow;  // tests: the chapter for where the page is now
+    // The chapter buttons: show that chapter (and, on a big screen, scroll the story to it).
+    document.querySelectorAll('.chapters button').forEach((b, k) => b.addEventListener('click', () => {
+      const s = steps[k];
+      if (getComputedStyle(s.parentElement).display !== 'none') {
+        const r = s.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2 + 1 });
+      }
+      chapter(k);
+    }));
+    // First look: the island open on its best page (prayer times in Arabic, music in English).
+    const first = steps.findIndex((s) => s.dataset.show === (ar ? 'prayer' : 'music'));
+    // ?step=N: that chapter, whatever the scroll (photographs of the page for checking it).
     const forced = /[?&]step=([0-9]+)/.exec(location.search);
-    if (forced && steps[+forced[1]]) {
-      const k = +forced[1];
-      show(steps[k].dataset.show, false);
-      if (caption) caption.innerHTML = steps[k].innerHTML;
-      dots.forEach((d, i) => d.classList.toggle('on', i === k));
-      window.removeEventListener('scroll', follow);
-      current = k;
-    }
+    chapter(forced && steps[+forced[1]] ? +forced[1] : Math.max(0, first));
+    if (forced) window.isloFollow = () => {};
   }
   fit();
 })();
 
-// The rest of the page: entrances, the feature list's picture, the link for another device.
+// The rest of the page: entrances, the bar's Store button past the top, the link for another device.
 (function () {
-  // ?still: no entrances (whole-page photographs for checking it).
+  // ?still: no entrances and the story as one screen (whole-page photographs for checking it).
   if (!/[?&]still/.test(location.search)) document.documentElement.classList.add('js');
   else document.documentElement.classList.add('still');
-  // ?at=<pixels>: start scrolled there (photographs of the story for checking it).
-  const at = /[?&]at=(\d+)/.exec(location.search);
-  if (at) window.addEventListener('load', () => { window.scrollTo(0, +at[1]); if (window.isloFollow) window.isloFollow(); });
+  if (/[?&]hot/.test(location.search)) document.documentElement.classList.add('show-hot');  // ?hot: the invisible buttons outlined (checking them)
   const items = document.querySelectorAll('.rise');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     items.forEach((el) => io.observe(el));
   } else items.forEach((el) => el.classList.add('in'));
 
-  const shot = document.querySelector('.stage img'), cap = document.querySelector('.stage figcaption');
-  document.querySelectorAll('.feature').forEach((f) => {
-    const pick = (drive) => {
-      document.querySelectorAll('.feature').forEach((o) => o.classList.toggle('on', o === f));
-      if (shot && f.dataset.shot) { shot.src = f.dataset.shot; shot.alt = f.dataset.alt || ''; }
-      if (cap) cap.textContent = f.dataset.alt || '';
-      if (drive && f.dataset.island && window.isloShow) window.isloShow(f.dataset.island);
-    };
-    f.addEventListener('mouseenter', () => pick(false));
-    f.querySelector('button').addEventListener('click', () => pick(true));
-  });
+  const hero = document.querySelector('.hero');
+  const past = () => document.documentElement.classList.toggle('scrolled', !!hero && hero.getBoundingClientRect().bottom < 0);
+  window.addEventListener('scroll', past, { passive: true });
+  past();
 
   // Not on Windows (a phone, a Mac): Islo can't be installed here, so offer the link to send yourself.
   if (!/Windows/i.test(navigator.userAgent)) document.documentElement.classList.add('is-phone');

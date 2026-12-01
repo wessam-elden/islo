@@ -15,26 +15,31 @@
 <meta property="og:url" content="https://wessam-elden.github.io/islo/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/plex-arabic-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="./">Islo</a>
+  <a class="name" href="./"><img src="assets/icon.png" alt="" width="28" height="28">Islo</a>
   <nav class="nav" aria-label="Sections">
     <a href="#story">How it works</a>
     <a href="#inside">Prayer times</a>
     <a href="#cards-title">Features</a>
+    <a href="#plans-title">Free and upgrade</a>
     <a href="#faq-title">Questions</a>
   </nav>
-  <a class="lang" href="ar/" hreflang="ar" lang="ar">العربية</a>
+  <div class="bar-end">
+    <a class="lang" href="ar/" hreflang="ar" lang="ar">العربية</a>
+    <a class="mini-store" href="https://apps.microsoft.com/detail/9N5P5C2F3BPG" rel="noopener">Get Islo</a>
+  </div>
 </header>
 
 <main>
   <section class="hero wrap">
-    <h1 class="rise">A small island at the top of your screen</h1>
-    <div class="hero-grid">
-      <p class="lead rise" style="--d:.08s">Islo sits at the top of Windows and opens when something happens: your song and its lyrics, a notification, the next prayer and the adhan, a reminder, the weather.</p>
-      <div class="get rise" style="--d:.14s">
+    <h1 class="rise">A small island at the top of your Windows screen</h1>
+    <div class="hero-row">
+      <p class="lead rise" style="--d:.06s">It opens when something happens: your song and its lyrics, a message, the next prayer and the adhan, a reminder. Point at it below, or scroll.</p>
+      <div class="get rise" style="--d:.12s">
         <a class="store" href="https://apps.microsoft.com/detail/9N5P5C2F3BPG" rel="noopener">
           <svg viewBox="0 0 22 22" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M12 0h10v10H12z"/><path fill="#00a4ef" d="M0 12h10v10H0z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
           <span><small>Get it from</small>Microsoft Store</span>
@@ -45,24 +50,46 @@
     </div>
   </section>
 
-  <section class="story" id="story" aria-label="How it works" style="height: 640vh">
+  <section class="story" id="story" aria-label="How it works">
     <div class="story-stage">
       <div class="screen">
-        <div class="island-dock" aria-label="A working copy of the island: point at it, scroll on it"></div>
+        <div class="app-window" aria-hidden="true">
+          <div class="title">Trip plan.txt</div>
+          <div class="body">
+            <p>Friday: leave at 7, pick up Omar on the way.</p>
+            <p>Saturday: the old town in the morning, lunch by the sea.</p>
+            <p>Bring the charger, the camera and the tickets.</p>
+          </div>
+        </div>
+        <div class="island-dock" aria-label="A working copy of the island: point at it, click its buttons"></div>
         <div class="taskbar" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22"><path fill="#4cc2ff" d="M0 0h10v10H0zM12 0h10v10H12zM0 12h10v10H0zM12 12h10v10H12z"/></svg>
-          <i></i><i></i><i></i><i></i>
+          <span class="ic"><svg viewBox="0 0 22 22"><path fill="#4cc2ff" d="M1 1h9v9H1zM12 1h9v9h-9zM1 12h9v9H1zM12 12h9v9h-9z"/></svg></span>
+          <span class="search"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9.5 9.5L13 13" stroke="#fff" stroke-width="1.5"/></svg>Search</span>
+          <span class="ic"><svg viewBox="0 0 22 22"><path fill="#ffc83d" d="M2 6a2 2 0 012-2h5l2 2h7a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2z"/></svg></span>
+          <span class="ic"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="#2b88ff"/><circle cx="11" cy="11" r="4" fill="#9fd0ff"/></svg></span>
+          <span class="ic extra"><svg viewBox="0 0 22 22"><rect x="2" y="5" width="18" height="12" rx="2" fill="#5ab0ff"/><path d="M3 6l8 6 8-6" fill="none" stroke="#fff" stroke-width="1.5"/></svg></span>
+          <span class="ic extra"><svg viewBox="0 0 22 22"><rect x="3" y="3" width="16" height="16" rx="4" fill="#c1576c"/><path d="M9 15.5V7l6-1.5v8" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="8" cy="15.5" r="1.8" fill="#fff"/><circle cx="14" cy="13.5" r="1.8" fill="#fff"/></svg></span>
+          <span class="tray"><span class="num"><span class="clk"></span><br><span class="day"></span></span></span>
         </div>
       </div>
-      <p class="story-caption" aria-live="polite"><b>Rests quietly</b> at the top of your screen: the time, and a pair of eyes that follow your pointer.</p>
-      <div class="story-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="story-caption" aria-live="polite"></p>
+      <div class="chapters" role="group" aria-label="Chapters">
+        <button type="button" data-show="closed" aria-pressed="false">Closed</button>
+        <button type="button" data-show="music" aria-pressed="false">Music</button>
+        <button type="button" data-show="prayer" aria-pressed="false">Prayer</button>
+        <button type="button" data-show="notification" aria-pressed="false">A message</button>
+        <button type="button" data-show="notes" aria-pressed="false">Notes</button>
+        <button type="button" data-show="reminder" aria-pressed="false">Reminder</button>
+        <button type="button" data-show="ramadan" aria-pressed="false">Ramadan</button>
+        <button type="button" data-show="clipboard" aria-pressed="false">Copy</button>
+      </div>
     </div>
     <div class="steps" aria-hidden="true">
       <div class="step" data-show="closed"><b>Rests quietly</b> at the top of your screen: the time, and a pair of eyes that follow your pointer.</div>
-      <div class="step" data-show="music"><b>Point at it</b> and it opens: your music, with the lyrics in time with the song.</div>
+      <div class="step" data-show="music"><b>Point at it</b> and it opens: your music, with the lyrics in time. Press play, or another page above.</div>
       <div class="step" data-show="prayer"><b>The next prayer</b>, worked out for your city on your PC, with the adhan when it's time.</div>
-      <div class="step" data-show="notification"><b>Notifications</b> arrive as a short card, then the island closes again.</div>
-      <div class="step" data-show="notes"><b>Notes</b> live on the island. Give one a time...</div>
+      <div class="step" data-show="notification"><b>Messages</b> arrive as a short card, then the island closes again.</div>
+      <div class="step" data-show="notes"><b>Notes</b> live on the island. Tick one off, or give it a time...</div>
       <div class="step" data-show="reminder">...and <b>it reminds you</b> then, with Done and Later.</div>
       <div class="step" data-show="ramadan"><b>In Ramadan</b> it counts down to iftar by itself, and at night to the end of suhoor.</div>
       <div class="step" data-show="clipboard"><b>And it notices your PC</b>: what you copy, explained, headphones, a finished download.</div>
@@ -71,7 +98,7 @@
 
   <section class="inside wrap" id="inside" aria-labelledby="inside-title">
     <h2 id="inside-title" class="rise">The part you can't see: prayer times you can trust</h2>
-    <p class="sub rise" style="--d:.08s">Any app can show five times. We compared Islo's, week by week, with official timetables and with what the mosques of each city agree on, then fixed every difference we found.</p>
+    <p class="sub rise" style="--d:.06s">Any app can show five times. We compared Islo's, week by week, with official timetables and with what the mosques of each city agree on, then fixed every difference we found.</p>
     <div class="proof">
       <div class="rise"><span class="n num">21</span><p>Countries checked, from Morocco to Indonesia, and Arab cities abroad</p></div>
       <div class="rise" style="--d:.06s"><span class="n num">110</span><p>Mosques' timetables compared, besides the ministries' own</p></div>
@@ -80,10 +107,10 @@
     <div class="inside-grid">
       <div class="checker rise" role="group" aria-labelledby="checker-label">
         <label id="checker-label" for="country">See how your country is calculated</label>
-        <select id="country"></select>
+        <div class="pick"><select id="country"></select><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
         <dl>
           <div><dt>The method Islo picks for it</dt><dd></dd></div>
-          <div><dt>Fajr and Isha</dt><dd class="num"></dd></div>
+          <div><dt>Its angles</dt><dd class="num"></dd></div>
           <div><dt>Checked against</dt><dd></dd></div>
           <div><dt>How close</dt><dd class="good"></dd></div>
         </dl>
@@ -91,39 +118,39 @@
       <ul class="inside-list">
         <li class="rise"><b>Worked out on your PC</b>No server and no internet needed for prayer times: the calculation and the list of places are inside Islo.</li>
         <li class="rise" style="--d:.06s"><b>Your country's method, by itself</b>Islo picks it from where you are, with the minutes each country's timetable adds to each prayer.</li>
-        <li class="rise" style="--d:.12s"><b>It moves with your laptop</b>In another city, the times follow, from Windows' location. Or type your city: suggestions appear as you type.</li>
+        <li class="rise" style="--d:.12s"><b>It moves with your laptop</b>In another city the times follow, from Windows' location. Or type your city: suggestions appear as you type.</li>
         <li class="rise" style="--d:.18s"><b>The adhan, done with care</b>What's playing pauses for it, and a restart in the prayer's minute doesn't play it twice.</li>
-        <li class="rise" style="--d:.24s"><b>The Hijri date, your way</b>A day or two earlier or later, to match the moon where you live.</li>
       </ul>
     </div>
   </section>
 
   <section class="cards wrap" aria-labelledby="cards-title">
-    <div class="cards-head">
-      <h2 id="cards-title" class="rise">Everything it does, as it looks</h2>
-      <p class="sub rise" style="--d:.08s">Pages you move between by scrolling on the island, and cards that come by themselves when something happens.</p>
-    </div>
-    <div class="card-flow">
-      <figure class="rise"><img src="assets/shots/en-music.png" width="620" height="244" alt="The music page"><figcaption>Music from any app, with synced lyrics</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="assets/shots/en-prayer.png" width="620" height="356" alt="The prayer page"><figcaption>Prayer times on the sun's path, and the Hijri date</figcaption></figure>
-      <figure class="rise"><img src="assets/shots/en-weather.png" width="620" height="431" alt="The weather page"><figcaption>The weather now, by the hour and for the days ahead</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="assets/shots/en-notes.png" width="620" height="356" alt="Notes, one with a reminder"><figcaption>Notes and reminders</figcaption></figure>
-      <figure class="rise"><img src="assets/shots/en-focus.png" width="620" height="272" alt="The focus page"><figcaption>Focus sessions that hold your notifications</figcaption></figure>
-      <figure class="rise"><img src="assets/shots/en-notification.png" width="620" height="116" alt="A notification card"><figcaption>Notifications from your apps</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="assets/shots/en-prayer-card.png" width="620" height="101" alt="Time to pray"><figcaption>Each prayer, with the adhan</figcaption></figure>
-      <figure class="rise"><img src="assets/shots/en-reminder.png" width="680" height="128" alt="A reminder with Done and Later"><figcaption>Your reminders, with Done and Later</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="assets/shots/en-clipboard.png" width="620" height="98" alt="Valid JSON, 3 keys, with Format"><figcaption>What you copy, explained: JSON, a colour, a timestamp</figcaption></figure>
-      <figure class="rise"><img src="assets/shots/en-headphones.png" width="620" height="101" alt="Headphones connected"><figcaption>Headphones and their battery</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="assets/shots/en-download.png" width="620" height="101" alt="A download finished"><figcaption>A finished download</figcaption></figure>
-      <figure class="rise"><img src="assets/shots/en-volume.png" width="500" height="71" alt="The volume"><figcaption>Volume and brightness</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="assets/shots/en-capslock.png" width="380" height="71" alt="Caps Lock on"><figcaption>Caps Lock and the keyboard's language</figcaption></figure>
+    <h2 id="cards-title" class="rise">And the rest of it, as it looks</h2>
+    <p class="sub rise" style="--d:.06s">Pages you move between by scrolling on the island, and cards that come by themselves when something happens.</p>
+    <div class="bento">
+      <article class="tile half rise">
+        <div class="pics"><img src="assets/shots/en-weather.png" width="413" height="287" alt="The weather page" loading="lazy"></div>
+        <h3>The weather</h3><p>Now, the next twelve hours and the days ahead, for where you are.</p>
+      </article>
+      <article class="tile half rise" style="--d:.06s">
+        <div class="pics"><img src="assets/shots/en-focus-running.png" width="413" height="181" alt="A focus session running" loading="lazy"></div>
+        <h3>Focus</h3><p>A session or a plain timer, counted down along the island's edge. Notifications wait until it ends.</p>
+      </article>
+      <article class="tile half rise">
+        <div class="pics"><img src="assets/shots/en-prayer-card.png" width="413" height="67" alt="Time to pray" loading="lazy"><img src="assets/shots/en-reminder.png" width="453" height="85" alt="A reminder with Done and Later" loading="lazy"></div>
+        <h3>Cards that ask for you</h3><p>Each prayer with the adhan, and your reminders with Done and Later.</p>
+      </article>
+      <article class="tile half rise" style="--d:.06s">
+        <div class="pics"><img src="assets/shots/en-headphones.png" width="413" height="67" alt="Headphones connected" loading="lazy"><img src="assets/shots/en-download.png" width="413" height="67" alt="A download finished" loading="lazy"><img src="assets/shots/en-volume.png" width="333" height="47" alt="The volume" loading="lazy"><img src="assets/shots/en-capslock.png" width="253" height="47" alt="Caps Lock on" loading="lazy"></div>
+        <h3>Your PC, as it changes</h3><p>Headphones and their battery, a finished download, the volume, Caps Lock and the keyboard's language, charging, a USB drive, the camera or microphone in use.</p>
+      </article>
     </div>
   </section>
 
   <section class="dark" aria-labelledby="light-title">
     <div class="wrap">
       <h2 id="light-title" class="rise">Light on your PC, and it keeps to itself</h2>
-      <p class="sub rise" style="--d:.08s">Islo is written for Windows itself, in C++ with Direct2D. There's no browser hidden inside it, and it draws only when something changes.</p>
+      <p class="sub rise" style="--d:.06s">Islo is written for Windows itself, in C++ with Direct2D. There's no browser hidden inside it, and it draws only when something changes.</p>
       <div class="facts-row">
         <div class="fact rise"><span class="n num">15 MB</span><h3>Of memory, in all</h3><p>Measured in Task Manager, for everything Islo runs.</p></div>
         <div class="fact rise" style="--d:.08s"><span class="n num">&lt;0.5%</span><h3>Of one processor core, waiting</h3><p>Most of the time it does nothing at all, so your battery doesn't notice it.</p></div>
@@ -135,8 +162,8 @@
   <section class="arabic wrap" aria-labelledby="arabic-title">
     <div class="arabic-grid">
       <div class="arabic-pics">
-        <figure class="rise"><img src="assets/shots/ar-prayer.png" width="620" height="356" alt="The prayer page in Arabic, right to left" lang="ar"></figure>
-        <figure class="rise closed-pic" style="--d:.06s"><img src="assets/shots/en-ramadan.png" width="330" height="47" alt="The closed island in Ramadan: Iftar in 40 minutes, in gold"><figcaption>In Ramadan, by day: the time to iftar, in gold for the last hour</figcaption></figure>
+        <figure class="rise"><img src="assets/shots/ar-prayer.png" width="413" height="237" alt="The prayer page in Arabic, right to left" lang="ar" loading="lazy"></figure>
+        <figure class="rise" style="--d:.06s"><img src="assets/shots/ar-ramadan.png" width="220" height="31" alt="The closed island in Arabic, in Ramadan: iftar in 40 minutes, in gold" lang="ar" loading="lazy"><figcaption>In Ramadan: the time to iftar, in gold for the last hour</figcaption></figure>
       </div>
       <div>
         <h2 id="arabic-title" class="rise">Made for Arabic from the first line</h2>
@@ -149,25 +176,31 @@
     </div>
   </section>
 
-  <section class="coming" aria-labelledby="next-title">
-    <div class="wrap coming-grid">
-      <div>
-        <h2 id="next-title" class="rise">Free now, and more coming</h2>
-        <p class="sub rise" style="--d:.08s">Everything above is free. Later updates add an optional upgrade: bought once, never a subscription.</p>
+  <section class="plans wrap" aria-labelledby="plans-title">
+    <h2 id="plans-title" class="rise">Free now, with an upgrade to come</h2>
+    <p class="sub rise" style="--d:.06s">Everything on this page is free. A later update adds an optional upgrade: bought once, never a subscription.</p>
+    <div class="compare">
+      <div class="plan rise">
+        <h3>Islo</h3><p class="price">Free, today</p>
+        <ul>
+          <li>Music with synced lyrics</li><li>Notifications and what you missed</li><li>Prayer times and the adhan, Ramadan</li>
+          <li>Weather</li><li>Notes and reminders</li><li>Focus sessions and timers</li><li>Smart copy, devices, battery, Caps Lock</li><li>Arabic and English</li>
+        </ul>
       </div>
-      <ul>
-        <li class="rise"><b>A shelf for files</b>Drop files on the island and send them to your phone over your own Wi-Fi.</li>
-        <li class="rise" style="--d:.06s"><b>Clipboard history</b>What you copied today, a click away.</li>
-        <li class="rise" style="--d:.12s"><b>Your calendar</b>Google or Outlook events, with a card before each meeting.</li>
-        <li class="rise" style="--d:.18s"><b>Looks of your own</b>Glass, your own colours and corners.</li>
-      </ul>
+      <div class="plan later rise" style="--d:.06s">
+        <h3>The upgrade</h3><p class="price">Coming soon · one purchase</p>
+        <ul>
+          <li>A shelf for files, sent to your phone over your own Wi-Fi</li><li>Clipboard history</li><li>Your Google or Outlook calendar</li>
+          <li>Glass, your own colours and corners</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="faq wrap" aria-labelledby="faq-title">
     <div class="faq-grid">
       <h2 id="faq-title" class="rise">Questions</h2>
-      <div class="rise" style="--d:.08s">
+      <div class="rise" style="--d:.06s">
         <details><summary>Is it free?</summary><p>Yes. Everything Islo does today is free in the Microsoft Store. The upgrade that comes later is optional and paid once.</p></details>
         <details><summary>Which Windows does it need?</summary><p>Windows 10 (version 2004 or later) or Windows 11, on a PC. It doesn't run on phones or Macs.</p></details>
         <details><summary>Does it send my data anywhere?</summary><p>No. Your settings, notes and history stay on your PC. To show the weather and lyrics it asks public services with your approximate place or the song's name, nothing else. The privacy policy has every detail.</p></details>
@@ -175,6 +208,17 @@
         <details><summary>How do I remove it?</summary><p>Like any Store app: right-click Islo in the Start menu and choose Uninstall. Its settings and notes go with it.</p></details>
         <details><summary>Something's wrong, or I have an idea</summary><p>In Islo's settings, General: "Send a problem report" puts what we need in one file for you to email us, and "Send feedback" writes to <a href="mailto:islo.support@gmail.com">islo.support@gmail.com</a>.</p></details>
       </div>
+    </div>
+  </section>
+
+  <section class="last wrap" aria-labelledby="last-title">
+    <h2 id="last-title" class="rise">Give your screen an island</h2>
+    <p class="sub rise" style="--d:.06s">Free in the Microsoft Store, for Windows 10 and 11.</p>
+    <div class="get rise" style="--d:.12s">
+      <a class="store" href="https://apps.microsoft.com/detail/9N5P5C2F3BPG" rel="noopener">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M12 0h10v10H12z"/><path fill="#00a4ef" d="M0 12h10v10H0z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
+        <span><small>Get it from</small>Microsoft Store</span>
+      </a>
     </div>
   </section>
 </main>
@@ -188,9 +232,10 @@
       <a href="mailto:islo.support@gmail.com">islo.support@gmail.com</a>
       <a href="ar/" hreflang="ar" lang="ar">العربية</a>
     </nav>
-    <span>WE &amp; MO Studio</span>
+    <span>WE &amp; MO Studio · Font: IBM Plex Sans Arabic (<a href="assets/fonts/OFL.txt">OFL</a>)</span>
   </div>
 </footer>
+<script src="assets/shots/pagerow.js"></script>
 <script src="assets/island.js" defer></script>
 <script src="assets/prayer-check.js" defer></script>
 </body>

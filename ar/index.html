@@ -15,26 +15,31 @@
 <meta property="og:url" content="https://wessam-elden.github.io/islo/ar/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/plex-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <header class="bar">
-  <a class="name" href="./">Islo</a>
+  <a class="name" href="./"><img src="../assets/icon.png" alt="" width="28" height="28">Islo</a>
   <nav class="nav" aria-label="الأقسام">
     <a href="#story">كيف يعمل</a>
     <a href="#inside">مواقيت الصلاة</a>
     <a href="#cards-title">الميزات</a>
+    <a href="#plans-title">المجاني والترقية</a>
     <a href="#faq-title">أسئلة</a>
   </nav>
-  <a class="lang" href="../" hreflang="en" lang="en">English</a>
+  <div class="bar-end">
+    <a class="lang" href="../" hreflang="en" lang="en">English</a>
+    <a class="mini-store" href="https://apps.microsoft.com/detail/9N5P5C2F3BPG?hl=ar-eg" rel="noopener">احصل على Islo</a>
+  </div>
 </header>
 
 <main>
   <section class="hero wrap">
-    <h1 class="rise">جزيرة صغيرة أعلى شاشتك</h1>
-    <div class="hero-grid">
-      <p class="lead rise" style="--d:.08s">يجلس Islo أعلى شاشة Windows وينفتح حين يحدث شيء: أغنيتك بكلماتها، وإشعار وصل، والصلاة القادمة مع الأذان، وتذكير، والطقس.</p>
-      <div class="get rise" style="--d:.14s">
+    <h1 class="rise">جزيرة صغيرة أعلى شاشة Windows</h1>
+    <div class="hero-row">
+      <p class="lead rise" style="--d:.06s">تنفتح حين يحدث شيء: أغنيتك بكلماتها، ورسالة وصلت، والصلاة القادمة مع الأذان، وتذكير. ضع المؤشر عليها في الأسفل، أو انزل بالصفحة.</p>
+      <div class="get rise" style="--d:.12s">
         <a class="store" href="https://apps.microsoft.com/detail/9N5P5C2F3BPG?hl=ar-eg" rel="noopener">
           <svg viewBox="0 0 22 22" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M12 0h10v10H12z"/><path fill="#00a4ef" d="M0 12h10v10H0z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
           <span><small>احصل عليه من</small>Microsoft Store</span>
@@ -45,24 +50,46 @@
     </div>
   </section>
 
-  <section class="story" id="story" aria-label="كيف يعمل" style="height: 640vh">
+  <section class="story" id="story" aria-label="كيف يعمل">
     <div class="story-stage">
       <div class="screen">
-        <div class="island-dock" aria-label="نسخة تعمل من الجزيرة: ضع المؤشر عليها ومرّر العجلة فوقها"></div>
+        <div class="app-window" aria-hidden="true">
+          <div class="title">خطة الرحلة.txt</div>
+          <div class="body">
+            <p>الجمعة: الخروج في السابعة، ونمر على عمر في الطريق.</p>
+            <p>السبت: المدينة القديمة صباحًا، والغداء على البحر.</p>
+            <p>لا تنسَ الشاحن والكاميرا والتذاكر.</p>
+          </div>
+        </div>
+        <div class="island-dock" aria-label="نسخة تعمل من الجزيرة: ضع المؤشر عليها واضغط أزرارها"></div>
         <div class="taskbar" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22"><path fill="#4cc2ff" d="M0 0h10v10H0zM12 0h10v10H12zM0 12h10v10H0zM12 12h10v10H12z"/></svg>
-          <i></i><i></i><i></i><i></i>
+          <span class="ic"><svg viewBox="0 0 22 22"><path fill="#4cc2ff" d="M1 1h9v9H1zM12 1h9v9h-9zM1 12h9v9H1zM12 12h9v9h-9z"/></svg></span>
+          <span class="search"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9.5 9.5L13 13" stroke="#fff" stroke-width="1.5"/></svg>بحث</span>
+          <span class="ic"><svg viewBox="0 0 22 22"><path fill="#ffc83d" d="M2 6a2 2 0 012-2h5l2 2h7a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2z"/></svg></span>
+          <span class="ic"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="#2b88ff"/><circle cx="11" cy="11" r="4" fill="#9fd0ff"/></svg></span>
+          <span class="ic extra"><svg viewBox="0 0 22 22"><rect x="2" y="5" width="18" height="12" rx="2" fill="#5ab0ff"/><path d="M3 6l8 6 8-6" fill="none" stroke="#fff" stroke-width="1.5"/></svg></span>
+          <span class="ic extra"><svg viewBox="0 0 22 22"><rect x="3" y="3" width="16" height="16" rx="4" fill="#c1576c"/><path d="M9 15.5V7l6-1.5v8" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="8" cy="15.5" r="1.8" fill="#fff"/><circle cx="14" cy="13.5" r="1.8" fill="#fff"/></svg></span>
+          <span class="tray"><span class="num"><span class="clk"></span><br><span class="day"></span></span></span>
         </div>
       </div>
-      <p class="story-caption" aria-live="polite"><b>تجلس بهدوء</b> أعلى شاشتك: الساعة، وعينان تتبعان المؤشر.</p>
-      <div class="story-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="story-caption" aria-live="polite"></p>
+      <div class="chapters" role="group" aria-label="الفصول">
+        <button type="button" data-show="closed" aria-pressed="false">مغلقة</button>
+        <button type="button" data-show="music" aria-pressed="false">الموسيقى</button>
+        <button type="button" data-show="prayer" aria-pressed="false">الصلاة</button>
+        <button type="button" data-show="notification" aria-pressed="false">رسالة</button>
+        <button type="button" data-show="notes" aria-pressed="false">الملاحظات</button>
+        <button type="button" data-show="reminder" aria-pressed="false">تذكير</button>
+        <button type="button" data-show="ramadan" aria-pressed="false">رمضان</button>
+        <button type="button" data-show="clipboard" aria-pressed="false">النسخ</button>
+      </div>
     </div>
     <div class="steps" aria-hidden="true">
       <div class="step" data-show="closed"><b>تجلس بهدوء</b> أعلى شاشتك: الساعة، وعينان تتبعان المؤشر.</div>
-      <div class="step" data-show="music"><b>ضع المؤشر عليها</b> فتنفتح: موسيقاك، والكلمات في وقتها مع الأغنية.</div>
+      <div class="step" data-show="music"><b>ضع المؤشر عليها</b> فتنفتح: موسيقاك بكلماتها في وقتها. اضغط تشغيل، أو صفحة أخرى في الأعلى.</div>
       <div class="step" data-show="prayer"><b>الصلاة القادمة</b>، محسوبة لمدينتك على جهازك، والأذان حين يحين الوقت.</div>
-      <div class="step" data-show="notification"><b>الإشعارات</b> تصل بطاقةً قصيرة، ثم تُغلق الجزيرة.</div>
-      <div class="step" data-show="notes"><b>الملاحظات</b> على الجزيرة. أعطِ إحداها وقتًا...</div>
+      <div class="step" data-show="notification"><b>الرسائل</b> تصل بطاقةً قصيرة، ثم تُغلق الجزيرة.</div>
+      <div class="step" data-show="notes"><b>الملاحظات</b> على الجزيرة. علّم على إحداها، أو أعطها وقتًا...</div>
       <div class="step" data-show="reminder">...<b>فتذكّرك بها</b> في موعدها، مع «تم» و«لاحقًا».</div>
       <div class="step" data-show="ramadan"><b>وفي رمضان</b> تعرض وحدها الوقت الباقي على الإفطار، وليلًا على نهاية السحور.</div>
       <div class="step" data-show="clipboard"><b>وتنتبه لجهازك</b>: ما تنسخه مشروحًا، والسماعات، وتنزيل انتهى.</div>
@@ -71,7 +98,7 @@
 
   <section class="inside wrap" id="inside" aria-labelledby="inside-title">
     <h2 id="inside-title" class="rise">ما لا يُرى من الخارج: مواقيت صلاة تطمئن إليها</h2>
-    <p class="sub rise" style="--d:.08s">أي تطبيق يستطيع عرض خمسة أوقات. نحن قارنّا مواقيت Islo أسبوعًا بأسبوع بالتقاويم الرسمية وبما تتفق عليه مساجد كل مدينة، وأصلحنا كل فرق وجدناه.</p>
+    <p class="sub rise" style="--d:.06s">أي تطبيق يستطيع عرض خمسة أوقات. نحن قارنّا مواقيت Islo أسبوعًا بأسبوع بالتقاويم الرسمية وبما تتفق عليه مساجد كل مدينة، وأصلحنا كل فرق وجدناه.</p>
     <div class="proof">
       <div class="rise"><span class="n num">21</span><p>دولة روجعت، من المغرب إلى إندونيسيا، ومدن العرب في الخارج</p></div>
       <div class="rise" style="--d:.06s"><span class="n num">110</span><p>مساجد قورنت جداولها، إلى جانب جداول الوزارات</p></div>
@@ -80,10 +107,10 @@
     <div class="inside-grid">
       <div class="checker rise" role="group" aria-labelledby="checker-label">
         <label id="checker-label" for="country">اعرف كيف تُحسب مواقيت بلدك</label>
-        <select id="country"></select>
+        <div class="pick"><select id="country"></select><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
         <dl>
           <div><dt>الطريقة التي يختارها Islo</dt><dd></dd></div>
-          <div><dt>الفجر والعشاء</dt><dd class="num"></dd></div>
+          <div><dt>الزاويتان</dt><dd class="num"></dd></div>
           <div><dt>روجعت على</dt><dd></dd></div>
           <div><dt>مدى القرب</dt><dd class="good"></dd></div>
         </dl>
@@ -93,37 +120,37 @@
         <li class="rise" style="--d:.06s"><b>طريقة بلدك، وحدها</b>يختارها Islo من مكانك، مع الدقائق التي يضيفها تقويم كل بلد إلى كل صلاة.</li>
         <li class="rise" style="--d:.12s"><b>تنتقل مع حاسوبك</b>في مدينة أخرى تتبعك المواقيت، من خدمة الموقع في Windows. أو اكتب مدينتك فتظهر الاقتراحات وأنت تكتب.</li>
         <li class="rise" style="--d:.18s"><b>أذان بعناية</b>يتوقف ما يعمل من صوت مؤقتًا له، وإعادة التشغيل في دقيقة الصلاة لا تكرره.</li>
-        <li class="rise" style="--d:.24s"><b>التاريخ الهجري كما في بلدك</b>قدّمه أو أخّره يومًا أو يومين ليوافق رؤية الهلال عندك.</li>
       </ul>
     </div>
   </section>
 
   <section class="cards wrap" aria-labelledby="cards-title">
-    <div class="cards-head">
-      <h2 id="cards-title" class="rise">كل ما يفعله، كما يبدو</h2>
-      <p class="sub rise" style="--d:.08s">صفحات تتنقل بينها بالعجلة فوق الجزيرة، وبطاقات تأتي وحدها حين يحدث شيء.</p>
-    </div>
-    <div class="card-flow">
-      <figure class="rise"><img src="../assets/shots/ar-music.png" width="620" height="244" alt="صفحة الموسيقى"><figcaption>الموسيقى من أي تطبيق، بكلماتها في وقتها</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="../assets/shots/ar-prayer.png" width="620" height="356" alt="صفحة الصلاة"><figcaption>المواقيت على مسار الشمس، والتاريخ الهجري</figcaption></figure>
-      <figure class="rise"><img src="../assets/shots/ar-weather.png" width="620" height="431" alt="صفحة الطقس"><figcaption>الطقس الآن، وبالساعة، وللأيام القادمة</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="../assets/shots/ar-notes.png" width="620" height="356" alt="ملاحظات، إحداها بتذكير"><figcaption>الملاحظات والتذكيرات</figcaption></figure>
-      <figure class="rise"><img src="../assets/shots/ar-focus.png" width="620" height="272" alt="صفحة التركيز"><figcaption>جلسات تركيز تُمسك الإشعارات حتى تنتهي</figcaption></figure>
-      <figure class="rise"><img src="../assets/shots/ar-notification.png" width="620" height="116" alt="بطاقة إشعار"><figcaption>إشعارات تطبيقاتك</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="../assets/shots/ar-prayer-card.png" width="620" height="101" alt="حان وقت الصلاة"><figcaption>كل صلاة، مع الأذان</figcaption></figure>
-      <figure class="rise"><img src="../assets/shots/ar-reminder.png" width="680" height="128" alt="تذكير مع «تم» و«لاحقًا»"><figcaption>تذكيراتك، مع «تم» و«لاحقًا»</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="../assets/shots/ar-clipboard.png" width="620" height="98" alt="JSON صالح مع «تنسيق»"><figcaption>ما تنسخه مشروحًا: JSON، أو لون، أو طابع زمني</figcaption></figure>
-      <figure class="rise"><img src="../assets/shots/ar-headphones.png" width="620" height="101" alt="سماعات متصلة"><figcaption>السماعات وبطاريتها</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="../assets/shots/ar-download.png" width="620" height="101" alt="تنزيل انتهى"><figcaption>تنزيل انتهى</figcaption></figure>
-      <figure class="rise"><img src="../assets/shots/ar-volume.png" width="500" height="71" alt="الصوت"><figcaption>الصوت والسطوع</figcaption></figure>
-      <figure class="rise" style="--d:.06s"><img src="../assets/shots/ar-capslock.png" width="380" height="71" alt="Caps Lock مفعّل"><figcaption>Caps Lock ولغة لوحة المفاتيح</figcaption></figure>
+    <h2 id="cards-title" class="rise">وبقية ما يفعله، كما يبدو</h2>
+    <p class="sub rise" style="--d:.06s">صفحات تتنقل بينها بالعجلة فوق الجزيرة، وبطاقات تأتي وحدها حين يحدث شيء.</p>
+    <div class="bento">
+      <article class="tile half rise">
+        <div class="pics"><img src="../assets/shots/ar-weather.png" width="413" height="287" alt="صفحة الطقس" loading="lazy"></div>
+        <h3>الطقس</h3><p>الآن، والساعات الاثنتا عشرة القادمة، والأيام المقبلة، لمكانك.</p>
+      </article>
+      <article class="tile half rise" style="--d:.06s">
+        <div class="pics"><img src="../assets/shots/ar-focus-running.png" width="413" height="181" alt="جلسة تركيز تعمل" loading="lazy"></div>
+        <h3>التركيز</h3><p>جلسة أو مؤقت عادي، تعدّه الجزيرة على حافتها، وتنتظر الإشعارات حتى ينتهي.</p>
+      </article>
+      <article class="tile half rise">
+        <div class="pics"><img src="../assets/shots/ar-headphones.png" width="413" height="67" alt="سماعات متصلة" loading="lazy"><img src="../assets/shots/ar-download.png" width="413" height="67" alt="تنزيل انتهى" loading="lazy"><img src="../assets/shots/ar-volume.png" width="333" height="47" alt="الصوت" loading="lazy"><img src="../assets/shots/ar-capslock.png" width="253" height="47" alt="Caps Lock مفعّل" loading="lazy"></div>
+        <h3>جهازك وهو يتغيّر</h3><p>السماعات وبطاريتها، وتنزيل انتهى، والصوت، وCaps Lock ولغة لوحة المفاتيح، والشحن، ووحدات USB، والكاميرا أو الميكروفون حين يُستخدمان.</p>
+      </article>
+      <article class="tile half rise" style="--d:.06s">
+        <div class="pics"><img src="../assets/shots/ar-clipboard.png" width="413" height="65" alt="JSON صالح مع «تنسيق»" loading="lazy"><img src="../assets/shots/ar-notification.png" width="413" height="77" alt="رسالة على الجزيرة" loading="lazy"></div>
+        <h3>ما تنسخه، وما يصلك</h3><p>ما تنسخه مشروحًا: JSON، أو لون، أو طابع زمني. ورسائل تطبيقاتك بطاقةً قصيرة، وما فاتك ينتظرك.</p>
+      </article>
     </div>
   </section>
 
   <section class="dark" aria-labelledby="light-title">
     <div class="wrap">
       <h2 id="light-title" class="rise">خفيف على جهازك، ولا يشارك شيئًا عنك</h2>
-      <p class="sub rise" style="--d:.08s">كُتب Islo لـ Windows نفسه، بلغة <span dir="ltr">C++</span> و<span dir="ltr">Direct2D</span>، ولا يخفي داخله متصفحًا، ولا يرسم إلا حين يتغيّر شيء.</p>
+      <p class="sub rise" style="--d:.06s">كُتب Islo لـ Windows نفسه، بلغة <span dir="ltr">C++</span> و<span dir="ltr">Direct2D</span>، ولا يخفي داخله متصفحًا، ولا يرسم إلا حين يتغيّر شيء.</p>
       <div class="facts-row">
         <div class="fact rise"><span class="n num" dir="ltr">15 MB</span><h3>من الذاكرة، لكل شيء</h3><p>بقياس مدير المهام، لكل ما يشغّله Islo.</p></div>
         <div class="fact rise" style="--d:.08s"><span class="n num" dir="ltr">&lt;0.5%</span><h3>من نواة معالج واحدة وهو ينتظر</h3><p>أغلب الوقت لا يفعل شيئًا، فلا تشعر به البطارية.</p></div>
@@ -135,39 +162,47 @@
   <section class="arabic wrap" aria-labelledby="arabic-title">
     <div class="arabic-grid">
       <div class="arabic-pics">
-        <figure class="rise"><img src="../assets/shots/ar-prayer.png" width="620" height="356" alt="صفحة الصلاة بالعربية، من اليمين إلى اليسار"></figure>
-        <figure class="rise closed-pic" style="--d:.06s"><img src="../assets/shots/ar-ramadan.png" width="330" height="47" alt="الجزيرة المغلقة في رمضان: الإفطار بعد 40 دقيقة، بالذهبي"><figcaption>في رمضان نهارًا: الوقت الباقي على الإفطار، بالذهبي في الساعة الأخيرة</figcaption></figure>
+        <figure class="rise"><img src="../assets/shots/ar-ramadan.png" width="275" height="39" alt="الجزيرة المغلقة نهارًا في رمضان: الإفطار بعد 40 دقيقة، بالذهبي" loading="lazy"><figcaption>نهارًا: الوقت الباقي على الإفطار، بالذهبي في الساعة الأخيرة</figcaption></figure>
+        <figure class="rise" style="--d:.06s"><img src="../assets/shots/ar-suhoor.png" width="338" height="39" alt="ليلًا: ينتهي السحور بعد 30 دقيقة" loading="lazy"><figcaption>وليلًا: الوقت الباقي على نهاية السحور</figcaption></figure>
+        <figure class="rise" style="--d:.12s"><img src="../assets/shots/ar-prayer-card.png" width="413" height="67" alt="حان وقت صلاة الفجر" loading="lazy"><figcaption>وعند كل صلاة: بطاقة، والأذان</figcaption></figure>
       </div>
       <div>
-        <h2 id="arabic-title" class="rise">صُنع للعربية من أول سطر</h2>
+        <h2 id="arabic-title" class="rise">رمضان والتاريخ الهجري، كما تعيشهما</h2>
         <ul>
-          <li class="rise"><b>كل شاشة من اليمين إلى اليسار</b>الجزيرة كلها تنعكس بالعربية كما يليق بتطبيق عربي، لا ترجمة فوق تطبيق إنجليزي.</li>
-          <li class="rise" style="--d:.06s"><b>أسماء المدن بالعربية</b>القاهرة هي القاهرة في كل مكان: صفحة الصلاة، والطقس، والإعدادات.</li>
-          <li class="rise" style="--d:.12s"><b>بعربية واضحة</b>عربية فصيحة بسيطة، تُقرأ بسهولة في كل بلد عربي.</li>
+          <li class="rise"><b>رمضان وحده</b>لا شيء تفعله: حين يبدأ الشهر تعرض الجزيرة المغلقة الوقت الباقي على الإفطار، وليلًا على نهاية السحور.</li>
+          <li class="rise" style="--d:.06s"><b>ليلة أول رمضان</b>يبدأ السحور من ليلة الأول، وينتهي بعد آخر إفطار، كما يحسبه الصائم.</li>
+          <li class="rise" style="--d:.12s"><b>التاريخ الهجري كما في بلدك</b>قدّمه أو أخّره يومًا أو يومين ليوافق رؤية الهلال عندك، فتتبعه بداية رمضان أيضًا.</li>
+          <li class="rise" style="--d:.18s"><b>بعربية واضحة، ومن اليمين إلى اليسار</b>كل شاشة في Islo عربية كما يليق بتطبيق عربي.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="coming" aria-labelledby="next-title">
-    <div class="wrap coming-grid">
-      <div>
-        <h2 id="next-title" class="rise">مجاني الآن، والمزيد قادم</h2>
-        <p class="sub rise" style="--d:.08s">كل ما سبق مجاني. وستضيف التحديثات القادمة ترقية اختيارية: تُشترى مرة واحدة، بلا اشتراك.</p>
+  <section class="plans wrap" aria-labelledby="plans-title">
+    <h2 id="plans-title" class="rise">مجاني الآن، وترقية قادمة</h2>
+    <p class="sub rise" style="--d:.06s">كل ما في هذه الصفحة مجاني. وسيضيف تحديث قادم ترقية اختيارية: تُشترى مرة واحدة، بلا اشتراك.</p>
+    <div class="compare">
+      <div class="plan rise">
+        <h3>Islo</h3><p class="price">مجاني، اليوم</p>
+        <ul>
+          <li>الموسيقى بكلماتها في وقتها</li><li>الإشعارات وما فاتك</li><li>مواقيت الصلاة والأذان، ورمضان</li>
+          <li>الطقس</li><li>الملاحظات والتذكيرات</li><li>جلسات التركيز والمؤقتات</li><li>النسخ الذكي، والأجهزة، والبطارية، وCaps Lock</li><li>العربية والإنجليزية</li>
+        </ul>
       </div>
-      <ul>
-        <li class="rise"><b>رف للملفات</b>أفلت الملفات على الجزيرة وأرسلها إلى هاتفك عبر شبكة Wi-Fi في بيتك.</li>
-        <li class="rise" style="--d:.06s"><b>سجل الحافظة</b>ما نسخته اليوم، على بُعد نقرة.</li>
-        <li class="rise" style="--d:.12s"><b>تقويمك</b>مواعيد Google أو Outlook، مع بطاقة قبل كل اجتماع.</li>
-        <li class="rise" style="--d:.18s"><b>مظهر خاص بك</b>الزجاج، وألوانك، وزواياك.</li>
-      </ul>
+      <div class="plan later rise" style="--d:.06s">
+        <h3>الترقية</h3><p class="price">قريبًا · تُشترى مرة واحدة</p>
+        <ul>
+          <li>رف للملفات، تُرسل إلى هاتفك عبر شبكة Wi-Fi في بيتك</li><li>سجل الحافظة</li><li>تقويم Google أو Outlook</li>
+          <li>الزجاج، وألوانك، وزواياك</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="faq wrap" aria-labelledby="faq-title">
     <div class="faq-grid">
       <h2 id="faq-title" class="rise">أسئلة</h2>
-      <div class="rise" style="--d:.08s">
+      <div class="rise" style="--d:.06s">
         <details><summary>هل هو مجاني؟</summary><p>نعم. كل ما يفعله Islo اليوم مجاني في Microsoft Store. والترقية التي تأتي لاحقًا اختيارية وتُدفع مرة واحدة.</p></details>
         <details><summary>ما إصدار Windows المطلوب؟</summary><p>Windows 10 (الإصدار 2004 أو أحدث) أو Windows 11، على حاسوب. لا يعمل على الهواتف ولا على أجهزة Mac.</p></details>
         <details><summary>هل يرسل بياناتي إلى أي مكان؟</summary><p>لا. إعداداتك وملاحظاتك وسجلك تبقى على جهازك. ولعرض الطقس والكلمات يسأل خدمات عامة بمكانك التقريبي أو اسم الأغنية، ولا شيء غير ذلك. وفي سياسة الخصوصية كل التفاصيل.</p></details>
@@ -175,6 +210,17 @@
         <details><summary>كيف أزيله؟</summary><p>كأي تطبيق من المتجر: انقر بزر الفأرة الأيمن على Islo في قائمة «ابدأ» واختر «إلغاء التثبيت». وتُحذف معه إعداداته وملاحظاته.</p></details>
         <details><summary>وجدت مشكلة، أو عندي فكرة</summary><p>في إعدادات Islo، قسم «عام»: «إرسال تقرير مشكلة» يجمع ما نحتاجه في ملف واحد لترسله إلينا، و«إرسال ملاحظات» يراسلنا على <a href="mailto:islo.support@gmail.com">islo.support@gmail.com</a>.</p></details>
       </div>
+    </div>
+  </section>
+
+  <section class="last wrap" aria-labelledby="last-title">
+    <h2 id="last-title" class="rise">أعطِ شاشتك جزيرة</h2>
+    <p class="sub rise" style="--d:.06s">مجاني في Microsoft Store، لـ Windows 10 و11.</p>
+    <div class="get rise" style="--d:.12s">
+      <a class="store" href="https://apps.microsoft.com/detail/9N5P5C2F3BPG?hl=ar-eg" rel="noopener">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M12 0h10v10H12z"/><path fill="#00a4ef" d="M0 12h10v10H0z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
+        <span><small>احصل عليه من</small>Microsoft Store</span>
+      </a>
     </div>
   </section>
 </main>
@@ -188,9 +234,10 @@
       <a href="mailto:islo.support@gmail.com">islo.support@gmail.com</a>
       <a href="../" hreflang="en" lang="en">English</a>
     </nav>
-    <span>WE &amp; MO Studio</span>
+    <span>WE &amp; MO Studio · الخط: IBM Plex Sans Arabic (<a href="../assets/fonts/OFL.txt">OFL</a>)</span>
   </div>
 </footer>
+<script src="../assets/shots/pagerow.js"></script>
 <script src="../assets/island.js" defer></script>
 <script src="../assets/prayer-check.js" defer></script>
 </body>
