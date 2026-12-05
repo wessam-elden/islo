@@ -66,16 +66,11 @@ html[dir="rtl"] .store { padding: 13px 20px 13px 26px; }
 .story { position: relative; height: 380vh; }
 .story-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 76px var(--margin) 20px; }
 .screen { position: relative; width: min(1180px, 100%); flex: 1; max-height: 660px; border-radius: 22px; overflow: hidden; background: #0b1d4a url('wallpaper.jpg') center / cover no-repeat; }
-.app-window { position: absolute; left: 50%; top: 54%; width: min(64%, 720px); height: 40%; transform: translateX(-50%); background: #fbfbfa; border-radius: 12px; overflow: hidden; opacity: 0.94; }
-.app-window .title { height: 34px; background: #efefec; display: flex; align-items: center; padding-inline: 14px; font-size: 13px; color: #555; gap: 8px; }
-.app-window .body { padding: 22px 30px; font-size: 15px; line-height: 1.7; color: #33333a; }
-.app-window .body p { margin: 0 0 10px; }
 .screen .island-dock { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 2; }
 .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: rgba(28, 30, 40, 0.9); display: flex; justify-content: center; align-items: center; gap: 6px; z-index: 1; }
 .taskbar .ic { width: 34px; height: 34px; border-radius: 7px; display: grid; place-items: center; }
 .taskbar .ic svg { width: 22px; height: 22px; }
 .taskbar .search { width: 150px; height: 32px; border-radius: 16px; background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.7); font-size: 13px; display: flex; align-items: center; padding-inline: 12px; gap: 8px; }
-.taskbar .tray { position: absolute; inset-inline-end: 16px; top: 0; bottom: 0; display: flex; align-items: center; gap: 14px; color: #fff; font-size: 12px; line-height: 1.25; text-align: end; }
 .story-caption { margin: 18px 0 0; font-size: clamp(18px, 1.7vw, 24px); text-align: center; max-width: 40ch; min-height: 2.6em; color: var(--ink-2); }
 .story-caption b { color: var(--ink); }
 .chapters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
@@ -234,7 +229,6 @@ details p { margin: 0; padding: 0 22px 20px; max-width: 62ch; color: var(--ink-2
   .screen { flex: none; height: 470px; }
   .story .steps { display: none; }
   .inside-grid, .proof, .facts-row, .arabic-grid, .compare, .faq-grid { grid-template-columns: 1fr; }
-  .app-window { width: 86%; top: 58%; }
   .taskbar .search, .taskbar .extra { display: none; }
 }
 @media (max-width: 520px) {

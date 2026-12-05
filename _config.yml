@@ -1,2 +1,3 @@
 title: Islo
 theme: jekyll-theme-minimal
+exclude: [README.md]
