@@ -2,18 +2,66 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://wessam-elden.github.io/islo/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/"/>
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://wessam-elden.github.io/islo/ar/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://wessam-elden.github.io/islo/ar/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/guides/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://wessam-elden.github.io/islo/ar/guides/dynamic-island-windows/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/guides/dynamic-island-windows/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/guides/dynamic-island-windows/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://wessam-elden.github.io/islo/ar/guides/lyrics-on-screen/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/guides/lyrics-on-screen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/guides/lyrics-on-screen/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://wessam-elden.github.io/islo/ar/guides/prayer-times-pc/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/guides/prayer-times-pc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/guides/prayer-times-pc/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://wessam-elden.github.io/islo/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/guides/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://wessam-elden.github.io/islo/guides/dynamic-island-windows/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/guides/dynamic-island-windows/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/guides/dynamic-island-windows/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://wessam-elden.github.io/islo/guides/lyrics-on-screen/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/guides/lyrics-on-screen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/guides/lyrics-on-screen/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://wessam-elden.github.io/islo/guides/prayer-times-pc/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wessam-elden.github.io/islo/ar/guides/prayer-times-pc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wessam-elden.github.io/islo/guides/prayer-times-pc/"/>
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://wessam-elden.github.io/islo/privacy/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

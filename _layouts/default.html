@@ -1,31 +1,56 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+{%- assign ar = false -%}{%- if page.lang == "ar" -%}{%- assign ar = true -%}{%- endif -%}
+<html lang="{{ page.lang | default: 'en' }}" dir="{% if ar %}rtl{% else %}ltr{% endif %}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | default: site.title }}</title>
+{%- if page.description %}
+<meta name="description" content="{{ page.description }}">
+<meta property="og:description" content="{{ page.description }}">
+{%- endif %}
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:image" content="https://wessam-elden.github.io/islo/assets/og-{% if ar %}ar{% else %}en{% endif %}.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wessam-elden.github.io{{ page.url | relative_url }}">
+{%- if page.twin %}
+<link rel="alternate" hreflang="{% if ar %}en{% else %}ar{% endif %}" href="https://wessam-elden.github.io{{ page.twin | relative_url }}">
+<link rel="alternate" hreflang="{{ page.lang | default: 'en' }}" href="https://wessam-elden.github.io{{ page.url | relative_url }}">
+{%- endif %}
+{%- if page.howto %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"{{ page.lang | default: 'en' }}","author":{"@type":"Organization","name":"WE & MO Studio"},"about":{"@type":"SoftwareApplication","name":"Islo","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://apps.microsoft.com/detail/9N5P5C2F3BPG"}}</script>
+{%- endif %}
 <link rel="icon" href="{{ '/assets/icon.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
-<!-- The site's own frame for its Markdown pages (the privacy policy), instead of the theme's,
-     which offered "View the project on GitHub": the way back is to Islo's own page. -->
+<!-- The site's own frame for its Markdown pages (the privacy policy, the guides), instead of the
+     theme's, which offered "View the project on GitHub": the way back is to Islo's own page. -->
 <header class="bar">
-  <a class="name" href="{{ '/' | relative_url }}">Islo</a>
-  <nav class="nav" aria-label="Pages">
+  <a class="name" href="{% if ar %}{{ '/ar/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"><img src="{{ '/assets/icon.png' | relative_url }}" alt="" width="28" height="28">Islo</a>
+  <nav class="nav" aria-label="{% if ar %}الصفحات{% else %}Pages{% endif %}">
+    {%- if ar %}
+    <a href="{{ '/ar/' | relative_url }}">الرئيسية</a>
+    <a href="{{ '/ar/guides/' | relative_url }}">الشروح</a>
+    {%- else %}
     <a href="{{ '/' | relative_url }}">Home</a>
-    <a href="{{ '/ar/' | relative_url }}" lang="ar">العربية</a>
+    <a href="{{ '/guides/' | relative_url }}">Guides</a>
+    {%- endif %}
   </nav>
-  <a class="lang" href="https://apps.microsoft.com/detail/9N5P5C2F3BPG" rel="noopener">Microsoft Store</a>
+  <div class="bar-end">
+    {%- if page.twin %}<a class="lang" href="{{ page.twin | relative_url }}" lang="{% if ar %}en{% else %}ar{% endif %}">{% if ar %}English{% else %}العربية{% endif %}</a>{% endif %}
+    <a class="mini-store" style="display:inline-block" href="https://apps.microsoft.com/detail/9N5P5C2F3BPG{% if ar %}?hl=ar-eg{% endif %}" rel="noopener">{% if ar %}احصل على Islo{% else %}Get Islo{% endif %}</a>
+  </div>
 </header>
 <main class="doc wrap">
 {{ content }}
 </main>
 <footer class="foot wrap">
   <div class="foot-row">
-    <nav aria-label="More">
+    <nav aria-label="{% if ar %}المزيد{% else %}More{% endif %}">
       <a href="{{ '/' | relative_url }}">Islo</a>
       <a href="{{ '/ar/' | relative_url }}" lang="ar">الصفحة العربية</a>
+      <a href="{{ '/privacy/' | relative_url }}">{% if ar %}سياسة الخصوصية{% else %}Privacy policy{% endif %}</a>
       <a href="mailto:islo.support@gmail.com">islo.support@gmail.com</a>
     </nav>
     <span>WE &amp; MO Studio</span>

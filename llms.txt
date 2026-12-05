@@ -1,0 +1,44 @@
+# Islo
+
+> Islo is a free "Dynamic Island" for Windows 10 and 11: a small black island at the top of the screen that opens when something happens. Native (C++ and Direct2D), about 15 MB of memory, no account, no tracking. In English and Arabic (right to left). Made by WE & MO Studio.
+
+- Get it (free, Microsoft Store): https://apps.microsoft.com/detail/9N5P5C2F3BPG
+- Website: https://wessam-elden.github.io/islo/ (Arabic: https://wessam-elden.github.io/islo/ar/)
+- Privacy policy: https://wessam-elden.github.io/islo/privacy/
+- Support: islo.support@gmail.com
+
+## What it does
+
+- Music from any app (Spotify, YouTube, browsers...) with the cover, controls and synced lyrics
+- Notifications from your apps as short cards, and a list of what you missed
+- Prayer times for your city with each country's official method, a card and the adhan at each prayer, checked against official timetables and about 110 mosques in 21 countries
+- Ramadan: the closed island counts down to iftar by day and to the end of suhoor at night
+- Weather now, by the hour and for the days ahead (MET Norway)
+- Notes with reminders (Done / Later)
+- Focus sessions and timers that hold notifications until they end
+- Smart copy: colors, JSON, tokens and timestamps explained; battery, headphones, Caps Lock, USB drives, downloads, camera and microphone in use
+- English and Arabic, fully right to left
+
+## Coming later (an optional one-time purchase, never a subscription)
+
+- A shelf for files sent to your phone over your own Wi-Fi
+- Clipboard history
+- Google or Outlook calendar
+- Glass, custom colours and corners
+
+## Good to know
+
+- Prayer times are worked out on the PC (no server): the method is picked from the country, and the times follow a laptop to another city through Windows' location, or a typed city (70,000 places known offline).
+- It hides while a full-screen app is in front, and becomes a thin line over a maximized window.
+- Requirements: Windows 10 version 2004 or later, or Windows 11, on a PC.
+
+## Guides
+
+- [شروح Islo: الجزيرة الديناميكية ومواقيت الصلاة وكلمات الأغاني على Windows](https://wessam-elden.github.io/islo/ar/guides/): شروح قصيرة لـ Windows 10 و11: أضف جزيرة ديناميكية، واجعل مواقيت الصلاة والأذان على جهازك، واعرض كلمات الأغاني متزامنة لأي تطبيق.
+- [كيف تضيف Dynamic Island إلى Windows 10 و11](https://wessam-elden.github.io/islo/ar/guides/dynamic-island-windows/): لا يأتي Windows بجزيرة ديناميكية. إليك كيف تضيف واحدة مجانًا: جزيرة صغيرة أعلى الشاشة للموسيقى بكلماتها، والإشعارات، ومواقيت الصلاة، وغيرها.
+- [كلمات الأغاني متزامنة على شاشة Windows، لأي تطبيق موسيقى](https://wessam-elden.github.io/islo/ar/guides/lyrics-on-screen/): اعرض كلمات الأغنية التي تسمعها سطرًا بسطر في وقتها أعلى شاشة Windows: Spotify، أو YouTube، أو المتصفح، أو أي تطبيق. مجانًا مع Islo.
+- [مواقيت الصلاة والأذان على الكمبيوتر (Windows)](https://wessam-elden.github.io/islo/ar/guides/prayer-times-pc/): مواقيت صلاة دقيقة لمدينتك على Windows 10 و11، مع الأذان عند كل صلاة، وطريقة بلدك الرسمية، والوقت الباقي على الإفطار في رمضان. مجاني، ويُحسب على جهازك.
+- [Islo guides: Dynamic Island, prayer times and lyrics on Windows](https://wessam-elden.github.io/islo/guides/): Short guides for Windows 10 and 11: add a Dynamic Island, have prayer times and the adhan on your PC, see synced lyrics for any music app.
+- [How to get a Dynamic Island on Windows 10 and 11](https://wessam-elden.github.io/islo/guides/dynamic-island-windows/): Windows has no Dynamic Island of its own. Here is how to add one for free: a small island at the top of the screen for music with lyrics, notifications, prayer times and more.
+- [Synced song lyrics on your Windows screen, for any music app](https://wessam-elden.github.io/islo/guides/lyrics-on-screen/): See the lyrics of the song you're playing, line by line in time, at the top of your Windows screen: Spotify, YouTube, browsers or any app. Free, with Islo.
+- [Prayer times and the adhan on your Windows PC](https://wessam-elden.github.io/islo/guides/prayer-times-pc/): Accurate prayer times for your city on Windows 10 and 11, with the adhan at each prayer, your country's official method and Ramadan's iftar countdown. Free, worked out on your PC.
