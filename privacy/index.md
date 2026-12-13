@@ -4,7 +4,7 @@ title: Islo privacy policy
 
 # Islo privacy policy
 
-*Last updated: 30 November 2026*
+*Last updated: 14 December 2026*
 
 Islo is a live island at the top of your Windows screen. It runs on your PC, has no account, and
 has no servers of its own. It collects nothing about you and sends nothing to
@@ -32,6 +32,13 @@ Everything Islo shows comes from your own PC and stays there:
   Settings → General → "Open data folder" opens it), and uninstalling Islo deletes
   it with everything in it. In the version downloaded from the website it stays
   after uninstalling: delete `%LOCALAPPDATA%\Islo` to remove it.
+- **Your location**: when you haven't typed a city, Islo asks Windows' location
+  service where your PC is, for prayer times and the weather. The Microsoft
+  Store version asks you first; the version downloaded from the website follows
+  Windows' "Let desktop apps access your location". Islo rounds it to about a
+  kilometre and names it from a list of cities inside Islo, on your PC. It goes
+  nowhere else, except as those coordinates to MET Norway for the weather
+  (below). If location is off, type your city in Settings → Weather.
 - **Music**: what's playing comes from Windows' media controls. Lyrics found
   for a song are saved in `%LOCALAPPDATA%\Islo\lyrics` (with the song's title
   and artist), so a song heard before shows them at once; at most 10 MB, the
@@ -109,9 +116,9 @@ sent only what it needs:
 
 | Service | What for | What it receives |
 |---|---|---|
-| [ipwho.is](https://ipwho.is) | Your approximate city, for weather and prayer times | Your internet address (every website sees it). Not used when you type a city in Settings. |
 | [MET Norway](https://api.met.no) (the Norwegian Meteorological Institute) | Weather | Approximate coordinates of your city (to about a kilometre), and your internet address (every website sees it). A city you type is found in a list inside Islo, on your PC: its name is not sent anywhere |
 | [LRCLIB](https://lrclib.net) | Synced lyrics for the song playing | The song's title, artist and length, and your internet address (every website sees it). You can turn lyrics off in Settings → Music. |
+| [ipwho.is](https://ipwho.is) | Only in Islo 1.0.1 and earlier, until it updates: your approximate city, for weather and prayer times | Your internet address (every website sees it). Not used when you type a city in Settings. From 1.0.2 Islo uses Windows' location instead (above). |
 | Microsoft (`msftconnecttest.com`) | Opened only if you click "Sign in" on a card that says the network needs a sign-in page (e.g. hotel Wi-Fi) | What any browser sends when opening a page |
 | Google or Microsoft, only if you add your calendar | Your calendar's events, for the island | Only the request for your calendar's own address |
 
@@ -132,6 +139,14 @@ go to your phone, over your own Wi-Fi, only when you send them.
 "Send feedback" (Settings → General) opens your own mail app with an email to the
 developer, with Islo's version and your Windows version already written. You see
 all of it, and nothing goes unless you press Send.
+
+"Send a problem report" (Settings → General, or the card Islo shows once after it
+closed unexpectedly) puts Islo's log (above), the technical record of the last crash
+or freeze if there is one (`islo-crash.dmp` or `islo-hang.dmp`: what Islo's memory held when it
+stopped or stopped responding), and your
+Islo and Windows versions in one file on your Desktop, then opens your mail app
+with an email to the developer. Islo sends nothing itself: you attach the file and
+send it, or don't. You can open the file first to see what's in it.
 
 ## The Microsoft Store
 
@@ -158,7 +173,7 @@ Questions: islo.support@gmail.com
 
 # سياسة الخصوصية لـ Islo
 
-*آخر تحديث: 30 نوفمبر 2026*
+*آخر تحديث: 14 ديسمبر 2026*
 
 Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جهازك، بلا حساب، وليست له خوادم.
 لا يجمع أي بيانات عنك ولا يرسل شيئًا إلى مطوّره: لا إحصاءات ولا تتبّع ولا إعلانات.
@@ -168,6 +183,7 @@ Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جها
 - **الإشعارات** تُقرأ من قائمة إشعارات Windows لتظهر على الجزيرة. لا تُحفظ ولا تُرسل إلى أي مكان. في نسخة Microsoft Store يستأذنك Windows أولًا، ولا يقرؤها Islo إلا ما دمت سامحًا بذلك، ويمكنك إيقافه من إعدادات Windows (الخصوصية، الإشعارات).
 - **ما تنسخه** يظهر على الجزيرة ويبقى في الذاكرة لصفحة الحافظة. لا يُحفظ على الجهاز (إلا لقطة شاشة منسوخة تسحبها، انظر أدناه) ولا يُرسل، ويزول عند إغلاق Islo. وما تنسخه تطبيقات كلمات المرور (وتضع عليه علامة) يتجاهله Islo: لا يظهر ولا يُحفظ.
 - **الملاحظات والرف والإعدادات وجلسات التركيز** (وقت كل جلسة ومدتها) مخزّنة في `%LOCALAPPDATA%\Islo` على جهازك، ومعها موقعك التقريبي للطقس (حتى لا يُبحث عنه في كل مرة). في نسخة Microsoft Store يكون هذا المجلد خاصًا بـ Islo داخل مجلد Windows للتطبيق (`%LOCALAPPDATA%\Packages\WEMOStudio.Islo_...\LocalCache\Local\Islo`، ويفتحه «فتح مجلد البيانات» في الإعدادات ← عام)، وتُحذفه إزالة Islo بكل ما فيه. أما في النسخة التي تُنزَّل من الموقع فيبقى بعد الإزالة: احذف `%LOCALAPPDATA%\Islo` لإزالته.
+- **موقعك**: إذا لم تكتب مدينتك، يسأل Islo خدمة الموقع في Windows عن مكان جهازك، لمواقيت الصلاة والطقس. نسخة Microsoft Store تستأذنك أولًا، والنسخة التي تُنزَّل من الموقع تتبع إعداد Windows «السماح لتطبيقات سطح المكتب بالوصول إلى موقعك». يقرّبه Islo إلى حدود كيلومتر ويسمّيه من قائمة مدن داخل Islo على جهازك. لا يذهب إلى أي مكان، إلا هذه الإحداثيات إلى MET Norway للطقس (انظر أدناه). وإذا كانت خدمة الموقع متوقفة، فاكتب مدينتك في الإعدادات ← الطقس.
 - **الموسيقى**: ما يُشغَّل يُعرف من عناصر التحكم بالوسائط في Windows. كلمات الأغاني التي يُعثر عليها تُحفظ في `%LOCALAPPDATA%\Islo\lyrics` (مع اسم الأغنية والفنان)، لتظهر كلمات الأغنية التي سمعتها من قبل فورًا. الحد الأقصى 10 ميغابايت، وتُحذف أولًا الأغاني التي مضى أطول وقت على سماعها.
 - **الكاميرا والميكروفون والبطارية والأجهزة والتنزيلات**: يلاحظ Islo تغيّرها فقط (مثل «الميكروفون يعمل»، أو اسم الملف الجاري تنزيله ومقدار ما اكتمل منه). لا يسجّل صوتًا ولا صورة.
 - **حالة جهازك وخوادم التطوير**: لصفحة النظام يقرأ Islo مقدار انشغال المعالج والذاكرة والقرص والشبكة، وأسماء التطبيقات الأكثر استخدامًا لها. ولصفحة خوادم التطوير يرى التطبيقات التي تنتظر اتصالًا على هذا الجهاز (خادم تطوير) والمجلد الذي شُغّل منه كل منها. تُعرض على الجزيرة فقط، ولا تُحفظ ولا تُرسل.
@@ -192,9 +208,9 @@ Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جها
 
 | الخدمة | السبب | ما تستلمه |
 |---|---|---|
-| ipwho.is | مدينتك التقريبية للطقس ومواقيت الصلاة | عنوان اتصالك بالإنترنت (يراه أي موقع). لا تُستخدم إذا كتبت مدينتك في الإعدادات. |
 | هيئة الأرصاد الجوية النرويجية (MET Norway) | الطقس | إحداثيات تقريبية لمدينتك (في حدود كيلومتر)، وعنوان اتصالك بالإنترنت (يراه أي موقع). المدينة التي تكتبها يُعثر عليها في قائمة داخل Islo على جهازك: لا يُرسل اسمها إلى أي مكان |
 | LRCLIB | كلمات الأغنية التي تُشغَّل | اسم الأغنية والفنان والمدة، وعنوان اتصالك بالإنترنت (يراه أي موقع). يمكنك إيقاف الكلمات من الإعدادات ← الموسيقى. |
+| ipwho.is | في Islo 1.0.1 وما قبله فقط، حتى يتحدّث: مدينتك التقريبية للطقس ومواقيت الصلاة | عنوان اتصالك بالإنترنت (يراه أي موقع). لا تُستخدم إذا كتبت مدينتك في الإعدادات. ومن 1.0.2 يستخدم Islo خدمة الموقع في Windows بدلًا منها (انظر أعلاه). |
 | Microsoft (`msftconnecttest.com`) | تُفتح فقط إذا نقرت «تسجيل الدخول» على بطاقة تقول إن الشبكة تحتاج صفحة دخول (مثل Wi-Fi الفنادق) | ما يرسله أي متصفح عند فتح صفحة |
 | Google أو Microsoft، فقط إذا أضفت تقويمك | مواعيد تقويمك لتظهر على الجزيرة | طلب عنوان تقويمك لا غير |
 
@@ -205,6 +221,8 @@ Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جها
 ## إرسال رأيك
 
 «إرسال رأيك» (الإعدادات ← عام) يفتح تطبيق البريد لديك برسالة إلى المطوّر، مكتوب فيها رقم نسخة Islo ونسخة Windows. ترى الرسالة كاملة، ولا يُرسل شيء حتى تنقر على «إرسال».
+
+«إرسال تقرير مشكلة» (الإعدادات ← عام، أو البطاقة التي يعرضها Islo مرة واحدة بعد أن يُغلق فجأة) يجمع سجل Islo (المذكور أعلاه)، وآخر سجل تقني لتوقفه أو تجمّده إن وُجد (`islo-crash.dmp` أو `islo-hang.dmp`: ما كان في ذاكرة Islo لحظة توقفه أو توقفه عن الاستجابة)، ونسختي Islo وWindows، في ملف واحد على سطح المكتب، ثم يفتح تطبيق البريد لديك برسالة إلى المطوّر. لا يرسل Islo شيئًا بنفسه: أنت من يرفق الملف ويرسله، أو لا يرسله. ويمكنك فتح الملف أولًا لترى ما فيه.
 
 ## Microsoft Store
 
