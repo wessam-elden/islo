@@ -15,10 +15,20 @@ its developer: no analytics, no tracking, no ads.
 Everything Islo shows comes from your own PC and stays there:
 
 - **Notifications** from your apps are read from Windows' notification list
-  to show them on the island. They are never saved or sent anywhere. In the
-  Microsoft Store version, Windows asks you first, and Islo reads them only
-  while you allow it; you can turn it off in Windows' Settings (Privacy,
-  Notifications).
+  to show them on the island. Their text is never saved to disk or sent
+  anywhere. In the Microsoft Store version, Windows asks you first, and Islo
+  reads them only while you allow it; you can turn it off in Windows'
+  Settings (Privacy, Notifications). While you're away from the PC or in a
+  focus session, what came is kept in memory for the card that greets you
+  when you're back, at most 12 hours, and it's gone when Islo closes. The
+  names under "While you were busy" (who wrote while their card couldn't
+  show, and which groups) are in memory only too, until you've seen them,
+  opened the app or closed Islo. A verification code is copied only when you
+  press Copy, and marked so Windows' clipboard history and cloud clipboard
+  skip it.
+- **Pinned people**: the people and groups you pin are saved in
+  `%LOCALAPPDATA%\Islo\pinned.dat` on your PC, encrypted with Windows'
+  encryption for your account.
 - **What you copy** (the clipboard) is shown on the island and kept in memory
   for the Clipboard page. It's never saved to disk (except a copied
   screenshot you drag, see below) or sent anywhere, and it's gone when Islo
@@ -48,8 +58,8 @@ Everything Islo shows comes from your own PC and stays there:
 - **Camera, microphone, battery, devices and downloads**: Islo only notices
   that they changed (for example, "the microphone is in use", or a download's
   file name and progress). For a download in Edge, Chrome, Brave or Opera, it
-  reads from the browser's own history file only the downloads still in
-  progress (each one's file and size), to show how much is left; never the
+  reads from the browser's own files (its history, and its list of running
+  downloads) only the downloads still in progress (each one's file and size), to show how much is left; never the
   pages you visit. When the browser hasn't named a download yet, Islo takes
   the name from the web address kept with the file. The address is never
   saved or sent. Islo never records sound or video.
@@ -68,14 +78,17 @@ Everything Islo shows comes from your own PC and stays there:
   Lock and keyboard-language cards it asks Windows a few times a second
   whether Caps Lock or Num Lock is on and which language the window in front
   types in. It can't see or record what you type. It also asks how long ago the
-  keyboard or mouse was last used, to know whether you're at the PC.
+  keyboard or mouse was last used, and whether the PC is locked or asleep, to
+  know whether you're at it.
 - **The window in front**: Islo looks at which app is in front, to step aside
-  for apps that fill the screen. During a focus session only, to warn you about
+  for apps that fill the screen, and to clear "While you were busy" once you
+  open the app those messages came from. During a focus session only, to warn you about
   distracting apps and sites you chose, it also looks at that window's title (a
   browser's shows the page's title). It's compared with your list there and
   then, never saved or sent.
 - **A log** (`islo.log`) in the same folder helps fix problems. It never
-  contains notification text, what you copied, or your notes. It does contain
+  contains notification text, codes, who wrote to you, what you copied, or your
+  notes. It does contain
   names: the apps and sites that sent notifications, the apps that filled the
   screen, your city, files sent to or from your phone, your home network, USB
   drives, headphones and dev projects. It stays on your PC unless you send it
@@ -189,17 +202,18 @@ Islo جزيرة تفاعلية أعلى شاشة Windows. يعمل على جها
 
 ## ما يبقى على جهازك
 
-- **الإشعارات** تُقرأ من قائمة إشعارات Windows لتظهر على الجزيرة. لا تُحفظ ولا تُرسل إلى أي مكان. في نسخة Microsoft Store يستأذنك Windows أولًا، ولا يقرؤها Islo إلا ما دمت سامحًا بذلك، ويمكنك إيقافه من إعدادات Windows (الخصوصية، الإشعارات).
+- **الإشعارات** تُقرأ من قائمة إشعارات Windows لتظهر على الجزيرة. لا يُحفظ نصها على الجهاز ولا يُرسل إلى أي مكان. في نسخة Microsoft Store يستأذنك Windows أولًا، ولا يقرؤها Islo إلا ما دمت سامحًا بذلك، ويمكنك إيقافه من إعدادات Windows (الخصوصية، الإشعارات). وحين تكون بعيدًا عن الجهاز أو في جلسة تركيز، يبقى ما وصل في الذاكرة للبطاقة التي تستقبلك عند عودتك، 12 ساعة على الأكثر، ويزول عند إغلاق Islo. والأسماء تحت «أثناء انشغالك» (من راسلك حين لم تستطع بطاقته أن تظهر، وأي مجموعات) تبقى في الذاكرة فقط أيضًا، حتى تراها أو تفتح التطبيق أو تغلق Islo. ولا يُنسخ رمز التحقق إلا إذا نقرت «نسخ»، ويُعلَّم حتى يتجاهله سجل الحافظة في Windows والحافظة السحابية.
+- **الأشخاص المثبّتون**: الأشخاص والمجموعات الذين تثبّتهم يُحفظون في `%LOCALAPPDATA%\Islo\pinned.dat` على جهازك، مشفّرين بتشفير Windows لحسابك.
 - **ما تنسخه** يظهر على الجزيرة ويبقى في الذاكرة لصفحة الحافظة. لا يُحفظ على الجهاز (إلا لقطة شاشة منسوخة تسحبها، انظر أدناه) ولا يُرسل، ويزول عند إغلاق Islo. وما تنسخه تطبيقات كلمات المرور (وتضع عليه علامة) يتجاهله Islo: لا يظهر ولا يُحفظ.
 - **الملاحظات والرف والإعدادات وجلسات التركيز** (وقت كل جلسة ومدتها) مخزّنة في `%LOCALAPPDATA%\Islo` على جهازك، ومعها موقعك التقريبي للطقس (حتى لا يُبحث عنه في كل مرة). في نسخة Microsoft Store يكون هذا المجلد خاصًا بـ Islo داخل مجلد Windows للتطبيق (`%LOCALAPPDATA%\Packages\WEMOStudio.Islo_...\LocalCache\Local\Islo`، ويفتحه «فتح مجلد البيانات» في الإعدادات ← عام)، وتُحذفه إزالة Islo بكل ما فيه. أما في النسخة التي تُنزَّل من الموقع فيبقى بعد الإزالة: احذف `%LOCALAPPDATA%\Islo` لإزالته.
 - **موقعك**: إذا لم تكتب مدينتك، يسأل Islo خدمة الموقع في Windows عن مكان جهازك، لمواقيت الصلاة والطقس. نسخة Microsoft Store تستأذنك أولًا، والنسخة التي تُنزَّل من الموقع تتبع إعداد Windows «السماح لتطبيقات سطح المكتب بالوصول إلى موقعك». يقرّبه Islo إلى حدود كيلومتر ويسمّيه من قائمة مدن داخل Islo على جهازك. لا يذهب إلى أي مكان، إلا هذه الإحداثيات إلى MET Norway للطقس (انظر أدناه). وإذا كانت خدمة الموقع متوقفة، فاكتب مدينتك في الإعدادات ← الطقس.
 - **الموسيقى**: ما يُشغَّل يُعرف من عناصر التحكم بالوسائط في Windows. كلمات الأغاني التي يُعثر عليها تُحفظ في `%LOCALAPPDATA%\Islo\lyrics` (مع اسم الأغنية والفنان)، لتظهر كلمات الأغنية التي سمعتها من قبل فورًا. الحد الأقصى 10 ميغابايت، وتُحذف أولًا الأغاني التي مضى أطول وقت على سماعها. وحين يذكر المتصفح أو Spotify أغنية أو فيديو غير الذي يُشغَّل، يبحث Islo عن الصحيح في عناوين النوافذ المفتوحة. تُقارن في اللحظة نفسها، ولا تُحفظ ولا تُرسل.
-- **الكاميرا والميكروفون والبطارية والأجهزة والتنزيلات**: يلاحظ Islo تغيّرها فقط (مثل «الميكروفون يعمل»، أو اسم الملف الجاري تنزيله ومقدار ما اكتمل منه). وللتنزيل في Edge أو Chrome أو Brave أو Opera، يقرأ من ملف السجل في المتصفح التنزيلات الجارية فقط (ملف كل منها وحجمه) ليعرض ما بقي، ولا يقرأ أبدًا الصفحات التي تزورها. وإذا لم يسمِّ المتصفح التنزيل بعد، يأخذ Islo اسمه من عنوان الويب المحفوظ مع الملف، ولا يُحفظ هذا العنوان ولا يُرسل. لا يسجّل Islo صوتًا ولا صورة.
+- **الكاميرا والميكروفون والبطارية والأجهزة والتنزيلات**: يلاحظ Islo تغيّرها فقط (مثل «الميكروفون يعمل»، أو اسم الملف الجاري تنزيله ومقدار ما اكتمل منه). وللتنزيل في Edge أو Chrome أو Brave أو Opera، يقرأ من ملفات المتصفح (السجل، وقائمة التنزيلات الجارية) التنزيلات الجارية فقط (ملف كل منها وحجمه) ليعرض ما بقي، ولا يقرأ أبدًا الصفحات التي تزورها. وإذا لم يسمِّ المتصفح التنزيل بعد، يأخذ Islo اسمه من عنوان الويب المحفوظ مع الملف، ولا يُحفظ هذا العنوان ولا يُرسل. لا يسجّل Islo صوتًا ولا صورة.
 - **حالة جهازك وخوادم التطوير**: لصفحة النظام يقرأ Islo مقدار انشغال المعالج والذاكرة والقرص والشبكة، وأسماء التطبيقات الأكثر استخدامًا لها. ولصفحة خوادم التطوير يرى التطبيقات التي تنتظر اتصالًا على هذا الجهاز (خادم تطوير) والمجلد الذي شُغّل منه كل منها. تُعرض على الجزيرة فقط، ولا تُحفظ ولا تُرسل.
 - **لقطات الشاشة**: عندما تلتقط لقطة، يفتح Islo هذه الصورة الجديدة وحدها ليعرضها مصغّرة على الجزيرة فتستطيع سحبها. وإن كانت اللقطة منسوخة فقط دون ملف، ينشئ لها Islo ملفًا في `%LOCALAPPDATA%\Islo\Screenshots` عند سحبها أو وضعها على الرف، ويحتفظ بآخر 20 فقط. لا يفتح ملفاتك الأخرى ولا يرفع أي ملف، ولا يذهب ملف إلى هاتفك إلا حين ترسله أنت (انظر «هاتفك»).
-- **لوحة المفاتيح**: لا يُبلَّغ Islo أبدًا بالمفاتيح التي تضغطها. من أجل بطاقتي Caps Lock ولغة لوحة المفاتيح، يسأل Windows بضع مرات في الثانية: هل Caps Lock أو Num Lock مفعّل؟ وبأي لغة تكتب النافذة التي أمامك؟ لا يستطيع أن يرى ما تكتبه ولا أن يسجّله. ويسأل أيضًا منذ متى استُخدمت لوحة المفاتيح أو الماوس آخر مرة، ليعرف هل أنت أمام الجهاز.
-- **النافذة التي أمامك**: ينظر Islo أي تطبيق أمامك، ليتنحّى للتطبيقات التي تملأ الشاشة. وأثناء جلسة التركيز فقط، ليحذّرك من التطبيقات والمواقع المشتتة التي اخترتها، ينظر أيضًا إلى عنوان هذه النافذة (المتصفح يكتب فيه عنوان الصفحة). يُقارن بقائمتك في اللحظة نفسها، ولا يُحفظ ولا يُرسل.
-- **سجل** (`islo.log`) في المجلد نفسه يساعد في حل المشكلات. لا يحتوي أبدًا على نص الإشعارات ولا ما نسخته ولا ملاحظاتك. لكنه يحتوي على أسماء: التطبيقات والمواقع التي أرسلت إشعارات، والتطبيقات التي ملأت الشاشة، ومدينتك، والملفات المرسلة إلى هاتفك أو منه، وشبكتك المنزلية، وذواكر USB وسماعات الرأس ومشاريع التطوير. يبقى على جهازك ما لم ترسله أنت.
+- **لوحة المفاتيح**: لا يُبلَّغ Islo أبدًا بالمفاتيح التي تضغطها. من أجل بطاقتي Caps Lock ولغة لوحة المفاتيح، يسأل Windows بضع مرات في الثانية: هل Caps Lock أو Num Lock مفعّل؟ وبأي لغة تكتب النافذة التي أمامك؟ لا يستطيع أن يرى ما تكتبه ولا أن يسجّله. ويسأل أيضًا منذ متى استُخدمت لوحة المفاتيح أو الماوس آخر مرة، وهل الجهاز مقفل أو نائم، ليعرف هل أنت أمامه.
+- **النافذة التي أمامك**: ينظر Islo أي تطبيق أمامك، ليتنحّى للتطبيقات التي تملأ الشاشة، وليزيل «أثناء انشغالك» حين تفتح التطبيق الذي جاءت منه تلك الرسائل. وأثناء جلسة التركيز فقط، ليحذّرك من التطبيقات والمواقع المشتتة التي اخترتها، ينظر أيضًا إلى عنوان هذه النافذة (المتصفح يكتب فيه عنوان الصفحة). يُقارن بقائمتك في اللحظة نفسها، ولا يُحفظ ولا يُرسل.
+- **سجل** (`islo.log`) في المجلد نفسه يساعد في حل المشكلات. لا يحتوي أبدًا على نص الإشعارات ولا الرموز ولا من راسلك ولا ما نسخته ولا ملاحظاتك. لكنه يحتوي على أسماء: التطبيقات والمواقع التي أرسلت إشعارات، والتطبيقات التي ملأت الشاشة، ومدينتك، والملفات المرسلة إلى هاتفك أو منه، وشبكتك المنزلية، وذواكر USB وسماعات الرأس ومشاريع التطوير. يبقى على جهازك ما لم ترسله أنت.
 - **إذا تعطّل Islo**، يحفظ `islo-crash.dmp` في المجلد نفسه لنعرف السبب. قد يحتوي على أجزاء مما كان في ذاكرة Islo حينها. يبقى على جهازك ولا يُرسل إلى أي مكان، ولا يصل إلى المطوّر إلا إذا أرسلته أنت بنفسك.
 
 ## هاتفك (على شبكة Wi-Fi المنزلية فقط)
