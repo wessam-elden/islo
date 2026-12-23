@@ -16,7 +16,7 @@ the corner, and what's playing hides in the taskbar.
 
 You can add one with a small free app. This guide uses **Islo**, which we make for Windows 10 and 11.
 
-<img src="{{ '/assets/shots/en-music.png' | relative_url }}" width="485" height="191" alt="Islo's island on Windows, showing a song with its lyrics">
+<img src="{{ '/assets/shots/en-music.png' | relative_url }}" width="485" height="209" alt="Islo's island on Windows, showing a song with its lyrics">
 
 ## 1. Install it
 
@@ -33,6 +33,9 @@ It needs Windows 10 (version 2004 or later) or Windows 11.
   focus.
 - **Cards come by themselves**: a notification, a song starting, the time to pray, a reminder, headphones
   connecting. Point at a card to keep it; it closes on its own.
+- **A code to type?** It shows large on its card, with a Copy button. Right-click a message to pin its sender: their
+  messages always show, even while you focus.
+- **Back from a break or the prayer**, one card has the messages and calls that came while you were away.
 - **Closed, it stays small**: the time, your battery, or a countdown you choose (the next prayer, in Ramadan the
   time to iftar).
 - It **hides while a game or video is full screen**, and over a maximized window it becomes a thin line, so it

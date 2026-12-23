@@ -14,7 +14,7 @@ Some music apps show lyrics, but only inside their own window, and a browser tab
 guide shows how to have the lyrics of whatever is playing at the top of your screen, line by line in time with
 the song, using **Islo** (free).
 
-<img src="{{ '/assets/shots/en-music.png' | relative_url }}" width="485" height="191" alt="Islo's music page with the line being sung">
+<img src="{{ '/assets/shots/en-music.png' | relative_url }}" width="485" height="209" alt="Islo's music page with the line being sung">
 
 ## How it works
 
@@ -29,8 +29,8 @@ it has found are kept on your PC, so a song heard before shows them at once, off
 2. Play a song in any app. The island opens for a moment with the cover, then stays small.
 3. **Point at the island** to see the player with the lyrics. The current line is highlighted, the next one is
    under it. Scroll on the lyrics to look ahead; they come back to the sung line by themselves.
-4. In Settings → Music you can turn lyrics off, or show them on the closed island too, or over a full-screen
-   video.
+4. They're on the closed island too, and stay over a full-screen video. To change that: Settings → Closed island
+   (While music plays), and Settings → General (Keep the lyrics in full screen). Settings → Music turns lyrics off.
 
 ## Questions
 

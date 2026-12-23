@@ -30,8 +30,8 @@
   const mirror = (x) => (ar ? 1 - x : x);  // the island mirrors in Arabic, except the player's controls
   // Buttons over the real controls: x, y (their middle) and w, h, as fractions of the picture.
   const spots = {
-    music: [{ x: 0.5, y: 0.838, w: 0.095, h: 0.23, go: 'music-paused', label: L.play }],
-    'music-paused': [{ x: 0.5, y: 0.838, w: 0.095, h: 0.23, go: 'music', label: L.play }],
+    music: [{ x: 0.5, y: 0.853, w: 0.095, h: 0.21, go: 'music-paused', label: L.play }],
+    'music-paused': [{ x: 0.5, y: 0.853, w: 0.095, h: 0.21, go: 'music', label: L.play }],
     notes: [{ x: mirror(0.082), y: 0.397, w: 0.06, h: 0.1, go: 'notes-done', label: L.tick }],
     'notes-done': [{ x: mirror(0.082), y: 0.397, w: 0.06, h: 0.1, go: 'notes', label: L.tick }],
     focus: [{ x: mirror(0.826), y: 0.47, w: 0.21, h: 0.15, go: 'focus-running', label: L.start }],
@@ -56,17 +56,26 @@
   const live = dock.querySelector('.sr');
   const pics = {};
   let state = 'closed';
+  let wanted = 'closed';  // what's asked for: a picture that isn't here yet shows once it is
   Object.keys(T).forEach((k) => {
     if (k === 'closed') return;
     const img = new Image();
     img.decoding = 'async';
     img.alt = T[k];
     img.className = 'shot';
-    img.addEventListener('load', () => { if (state === k) fit(); });
-    img.src = base + k + '.png';
+    img.addEventListener('load', () => { if (wanted === k) show(k, announceNext); });
     island.appendChild(img);
     pics[k] = img;
   });
+  let announceNext = false;
+  // A picture loads when it's asked for, or when it's one step away (all of them are a megabyte).
+  function load(k) { if (pics[k] && !pics[k].getAttribute('src')) pics[k].src = base + k + '.png'; }
+  const story = [...document.querySelectorAll('.story .step')].map((s) => s.dataset.show);
+  function loadNear() {
+    const at = story.indexOf(state);
+    if (at >= 0) { load(story[at + 1]); load(story[at - 1]); }
+    (spots[state] || []).forEach((s) => load(s.go));
+  }
 
   // The island's box is what it shows (so the pointer's hover and the buttons match it): a little
   // larger than life on the page's screen (the pictures are 200%), never wider than the screen.
@@ -108,7 +117,13 @@
   }
   function show(next, announce) {
     if (next !== 'closed' && !pics[next]) return;
+    wanted = next;
     if (next === state) return;
+    if (next !== 'closed' && !(pics[next].complete && pics[next].naturalWidth)) {
+      announceNext = !!announce;
+      load(next);
+      return;
+    }
     const old = state === 'closed' ? closedEl : pics[state];
     const neu = next === 'closed' ? closedEl : pics[next];
     // A state of the same page (the song paused, a note ticked): a quick cross-fade, no spring.
@@ -120,6 +135,7 @@
     state = next;
     fit();
     buttons();
+    loadNear();
     if (announce) live.textContent = T[next];
     document.querySelectorAll('.chapters button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === next)));
   }
@@ -155,6 +171,8 @@
   // The visitor's hands: the pointer on the closed island opens it (as on a PC), a click on it
   // opens it too; inside, only its buttons act. A click on the screen around it, or Esc, closes it.
   let openedByHover = false;
+  // A hand on the island: its other pages may be next.
+  island.addEventListener('pointerenter', () => pages.forEach(load), { once: true });
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   island.addEventListener('pointerenter', () => {
     if (fine && state === 'closed') { openedByHover = true; show('music', true); }

@@ -4,13 +4,15 @@
 
 - Get it (free, Microsoft Store): https://apps.microsoft.com/detail/9N5P5C2F3BPG
 - Website: https://wessam-elden.github.io/islo/ (Arabic: https://wessam-elden.github.io/islo/ar/)
-- Privacy policy: https://wessam-elden.github.io/islo/privacy/
+- Privacy policy: https://wessam-elden.github.io/islo/privacy/ (Arabic: https://wessam-elden.github.io/islo/ar/privacy/)
 - Support: islo.support@gmail.com
 
 ## What it does
 
 - Music from any app (Spotify, YouTube, browsers...) with the cover, controls and synced lyrics
-- Notifications from your apps as short cards, and a list of what you missed
+- Notifications from your apps as short cards: verification codes with a Copy button, pinned people who always show, WhatsApp group messages gathered on one counter
+- One card with the messages and calls that came while you were away (after a prayer, a lock, sleep or 10 minutes away), and a button that resumes the music the adhan paused
+- One page with the time, the song playing and your browser downloads with how much is left of each
 - Prayer times for your city with each country's official method, a card and the adhan at each prayer, checked against official timetables and about 110 mosques in 21 countries
 - Ramadan: the closed island counts down to iftar by day and to the end of suhoor at night
 - Weather now, by the hour and for the days ahead (MET Norway)

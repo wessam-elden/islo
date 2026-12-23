@@ -50,7 +50,7 @@
     <nav aria-label="{% if ar %}المزيد{% else %}More{% endif %}">
       <a href="{{ '/' | relative_url }}">Islo</a>
       <a href="{{ '/ar/' | relative_url }}" lang="ar">الصفحة العربية</a>
-      <a href="{{ '/privacy/' | relative_url }}">{% if ar %}سياسة الخصوصية{% else %}Privacy policy{% endif %}</a>
+      <a href="{% if ar %}{{ '/ar/privacy/' | relative_url }}{% else %}{{ '/privacy/' | relative_url }}{% endif %}">{% if ar %}سياسة الخصوصية{% else %}Privacy policy{% endif %}</a>
       <a href="mailto:islo.support@gmail.com">islo.support@gmail.com</a>
     </nav>
     <span>WE &amp; MO Studio</span>

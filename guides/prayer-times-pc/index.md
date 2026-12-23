@@ -19,7 +19,7 @@ it's time, using **Islo** (free).
 ## 1. Install Islo
 
 Get **[Islo from the Microsoft Store](https://apps.microsoft.com/detail/9N5P5C2F3BPG)** (Windows 10 version 2004 or
-later, or Windows 11). In its welcome, tick that you pray: the prayer page and the adhan turn on.
+later, or Windows 11). In its welcome, leave "Prayer times" on Yes: the prayer page and the adhan turn on.
 
 ## 2. Your city, and the right method
 
@@ -50,7 +50,7 @@ or later, move the Hijri date in Settings → Prayer, and Ramadan follows.
 
 ## Questions
 
-**Does it need the internet?** No: the times are worked out on your PC. Only the weather comes from the internet.
+**Does it need the internet?** No: the times are worked out on your PC. Only the weather and song lyrics come from the internet.
 
 **Is it free?** Yes, all of the above.
 
