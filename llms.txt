@@ -13,11 +13,13 @@
 - Notifications from your apps as short cards: verification codes with a Copy button, pinned people who always show, WhatsApp group messages gathered on one counter
 - One card with the messages and calls that came while you were away (after a prayer, a lock, sleep or 10 minutes away), and a button that resumes the music the adhan paused
 - One page with the time, the song playing and your browser downloads with how much is left of each
+- The names of who wrote while a film or a game filled the screen, kept until you open the app or clear them
 - Prayer times for your city with each country's official method, a card and the adhan at each prayer, checked against official timetables and about 110 mosques in 21 countries
 - Ramadan: the closed island counts down to iftar by day and to the end of suhoor at night
 - Weather now, by the hour and for the days ahead (MET Norway)
 - Notes with reminders (Done / Later)
-- Focus sessions and timers that hold notifications until they end
+- A System page: processor, memory, disk and network, and the apps using the most right now
+- Focus sessions (they hold notifications until they end) and plain timers
 - Smart copy: colors, JSON, tokens and timestamps explained; battery, headphones, Caps Lock, USB drives, downloads, camera and microphone in use
 - English and Arabic, fully right to left
 

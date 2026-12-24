@@ -9,7 +9,7 @@ twin: /ar/privacy/
 
 # Islo privacy policy
 
-*Last updated: 23 December 2026*
+*Last updated: 24 December 2026*
 
 Islo is a live island at the top of your Windows screen, made by WE & MO Studio. This page says what
 it reads on your PC, what it keeps, and the few things that go over the internet.
@@ -45,8 +45,9 @@ directly, with features the Store version doesn't have yet: they're [at the end]
   you're away from the PC or in a focus session, what came is kept in memory for
   the card that greets you when you're back, at most 12 hours, and it's gone when
   Islo closes. The names under "While you were busy" (who wrote while their card
-  couldn't show, and which groups) are in memory only too, until you've seen them,
-  opened the app or closed Islo. A verification code is copied only when you
+  couldn't show, and which groups) are in memory only too, until you open the app,
+  clear them or close Islo, and at most two hours after you've seen them, or twelve
+  after the last message if you haven't. A verification code is copied only when you
   press Copy, and marked so Windows' clipboard history and cloud clipboard
   skip it.
 - **Pinned people**: the people and groups you pin are saved in `pinned.dat`
@@ -94,7 +95,9 @@ directly, with features the Store version doesn't have yet: they're [at the end]
   whether Caps Lock or Num Lock is on and which language the window in front
   types in. It can't see or record what you type. It also asks how long ago the
   keyboard or mouse was last used, and whether the PC is locked or asleep, to
-  know whether you're at it.
+  know whether you're at it. While something plays or fills the screen, it also asks
+  whether an app is keeping the screen on, as a video does: so a film you watch
+  without touching anything doesn't count as being away.
 - **The app in front**: Islo looks at which app is in front, to step aside
   for apps that fill the screen, and to clear "While you were busy" once you
   open the app those messages came from. It also checks whether Telegram is
@@ -104,7 +107,8 @@ directly, with features the Store version doesn't have yet: they're [at the end]
   contains notification text, codes, who wrote to you, what you copied, or your
   notes. It does contain names: the apps and sites that sent notifications, the
   apps that filled the screen, your city, USB drives and headphones, and the places of
-  files it uses on your PC, which include your Windows user name. It stays on your PC unless you send it yourself.
+  files it uses on your PC (from version 1.0.4 without your Windows user name). It stays on
+  your PC unless you send it yourself.
 - **If Islo crashes or stops responding**, it saves `islo-crash.dmp` or
   `islo-hang.dmp` in the same folder, to find out why. It can hold bits of what
   Islo had in memory at that moment, and it stays on your PC unless you send it
